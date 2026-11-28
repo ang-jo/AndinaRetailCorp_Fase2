@@ -1,0 +1,5 @@
+SELECT { [Measures].[Ventas], [Measures].[Ingresos], [Measures].[Visitas web] } ON COLUMNS,
+  { [Tiempo].[Calendario].[Anio].&[2024],
+    [Tiempo].[Calendario].[Mes].&[202401],
+    [Tiempo].[Calendario].[Dia].&[20240101] } ON ROWS
+FROM [Andina Retail]

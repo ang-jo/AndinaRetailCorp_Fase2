@@ -1,0 +1,14 @@
+Changed database context to 'DW_AndinaRetailCorp'.
+CargaID Estado Extraidos Cargados Rechazados Excluidos Alertas
+------- ------ --------- -------- ---------- --------- -------
+8 OK_CON_ALERTAS 985 982 0 3 113
+ClienteID ClienteKey Segmento EsActual VigenciaDesde VigenciaHasta
+--------- ---------- -------- -------- ------------- -------------
+CLI-0001 120 Corporativo 0 2021-11-06 00:00:00.000 2026-11-27 02:00:33.144
+CLI-0001 121 Prueba 120 SCD2 1 2026-11-27 02:00:33.144 NULL
+Ordenes2024ConMismaClave ClaveConservada
+------------------------ ---------------
+2 120
+Resultado Validacion
+--------- ----------
+APROBADO Cambio de segmento, historia, órdenes y reversión comprobados

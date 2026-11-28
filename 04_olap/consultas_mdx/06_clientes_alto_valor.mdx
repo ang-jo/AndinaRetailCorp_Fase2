@@ -1,0 +1,5 @@
+SELECT { [Measures].[Ventas], [Measures].[Ordenes], [Measures].[Ticket promedio],
+         [Measures].[Conversion web] } ON COLUMNS,
+  TopCount(NonEmpty([Cliente].[Cliente ID].[Cliente ID].Members, [Measures].[Ventas]), 10, [Measures].[Ventas]) ON ROWS
+FROM [Andina Retail]
+WHERE ([Tiempo].[Calendario].[Anio].&[2024])

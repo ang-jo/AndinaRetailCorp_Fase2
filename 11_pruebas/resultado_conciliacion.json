@@ -1,0 +1,34 @@
+{
+  "estado": "APROBADO",
+  "sql": {
+    "conteos": {
+      "DimTiempo": 366,
+      "DimCliente": 120,
+      "DimProducto": 20,
+      "DimCanal": 2,
+      "DimVendedor": 5,
+      "DimRegion": 4,
+      "FactVentas": 850,
+      "FactFinanzasMensual": 12,
+      "FactActividadWeb": 120
+    },
+    "fk_activas_y_sin_huerfanas": 11,
+    "kpis_conciliados": 12,
+    "meses_comparados": 12,
+    "cruces": 12,
+    "ventas_con_alerta": 113,
+    "recargas_revisadas": [
+      7,
+      6,
+      5
+    ]
+  },
+  "ssas": {
+    "consultas_mdx": 10,
+    "granos": "Ventas día / Finanzas mes / Web año"
+  },
+  "segmentacion_y_bi": {
+    "asignaciones_cluster": 120,
+    "power_bi": "Ventas, ingresos, e-commerce, filtros y enero conciliados"
+  }
+}

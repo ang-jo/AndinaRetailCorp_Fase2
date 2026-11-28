@@ -1,0 +1,14 @@
+﻿CargaID|Origen|Estado|Extraidos|Cargados|Rechazados|Excluidos|Alertas|DuracionMs
+-------|------|------|---------|--------|----------|---------|-------|----------
+7|SSIS 2022|OK_CON_ALERTAS|985|982|0|3|113|1720
+Hoja|Staging|Hechos
+----|-------|------
+Ventas|850|850
+Clientes|120|120
+Finanzas_Mensual|15|12
+Severidad|Motivo|Registros
+---------|------|---------
+ALERTA|Venta física asignada al equipo E-commerce. Se conserva.|112
+ALERTA|Fecha de venta anterior a FechaRegistro. Se conserva por tratarse de fechas válidas.|3
+EXCLUSION|Fila vacía|2
+EXCLUSION|Nota descriptiva|1

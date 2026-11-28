@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "resumenEjecutivo2024",
+    "analisisFinanciero2024",
+    "analisisComercial2024",
+    "clientesSegmenta2024"
+  ],
+  "activePageName": "resumenEjecutivo2024"
+}

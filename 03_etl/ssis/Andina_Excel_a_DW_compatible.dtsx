@@ -1,0 +1,2452 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 7:59:39 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-HK82F5P"
+  DTS:CreatorName="DESKTOP-HK82F5P\Cortez"
+  DTS:Description="Excel a staging SSIS, validación y carga a la constelación de Andina Retail Corp."
+  DTS:DTSID="{2FE73104-162F-47B5-932D-68D933FA5874}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.1000.6"
+  DTS:LocaleID="1033"
+  DTS:MaxConcurrentExecutables="1"
+  DTS:ObjectName="Andina_Excel_a_DW_compatible"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{386D8C56-624D-4AA5-A7B9-A144DAFEDA8A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DW_AndinaRetailCorp]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{82AF6EDC-72ED-4EAB-9840-D5B992E66868}"
+      DTS:ObjectName="DW_AndinaRetailCorp">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Retain="True"
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.\SQLEXPRESS;Initial Catalog=DW_AndinaRetailCorp;Provider=MSOLEDBSQL;Integrated Security=SSPI;TrustServerCertificate=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Libro Andina 2024]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{638F93A6-5902-4F0E-8A1B-015C4FA6C976}"
+      DTS:ObjectName="Libro Andina 2024">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Uni DMD\AndinaRetailCorp_Fase2\01_fuentes\datos_andina_retail_corp (2).xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES;IMEX=1&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\01 Preparar staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{A12D5578-6D7F-424A-9043-99A00FD3CAFA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="01 Preparar staging"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{82AF6EDC-72ED-4EAB-9840-D5B992E66868}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_PrepararCarga N'SSIS 2022'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\02 Clientes a staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{77C9AD66-EED5-4BD1-BCD7-19D51DC679FE}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="02 Clientes a staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\02 Clientes a staging\Data Conversion · texto Unicode"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion · texto Unicode"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[ClienteID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ClienteID"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[ClienteID]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nombre"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Segmento]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Segmento"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Segmento]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Region]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Region"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Region]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[FechaRegistro]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="FechaRegistro"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[FechaRegistro]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[VisitasWeb2024]"
+                      cachedDataType="r8"
+                      cachedName="VisitasWeb2024"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[VisitasWeb2024]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[ConversionesWeb2024]"
+                      cachedDataType="r8"
+                      cachedName="ConversionesWeb2024"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[ConversionesWeb2024]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ClienteID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ClienteID]"
+                      name="Origen_ClienteID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[ClienteID]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Nombre]"
+                      name="Origen_Nombre"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Nombre]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Segmento]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Segmento]"
+                      name="Origen_Segmento"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Segmento]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Region]"
+                      name="Origen_Region"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Region]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_FechaRegistro]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_FechaRegistro]"
+                      name="Origen_FechaRegistro"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[FechaRegistro]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_VisitasWeb2024]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_VisitasWeb2024]"
+                      name="Origen_VisitasWeb2024"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[VisitasWeb2024]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ConversionesWeb2024]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ConversionesWeb2024]"
+                      name="Origen_ConversionesWeb2024"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[ConversionesWeb2024]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\02 Clientes a staging\Excel Source · Clientes"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Excel Source · Clientes"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Clientes$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\02 Clientes a staging\Excel Source · Clientes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Libro Andina 2024]"
+                  connectionManagerRefId="Package.ConnectionManagers[Libro Andina 2024]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[ClienteID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[ClienteID]"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[ClienteID]"
+                      name="ClienteID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[Nombre]"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Segmento]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[Segmento]"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Segmento]"
+                      name="Segmento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[Region]"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[Region]"
+                      name="Region"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[FechaRegistro]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[FechaRegistro]"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[FechaRegistro]"
+                      name="FechaRegistro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[VisitasWeb2024]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[VisitasWeb2024]"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[VisitasWeb2024]"
+                      name="VisitasWeb2024"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[ConversionesWeb2024]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[ConversionesWeb2024]"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].Columns[ConversionesWeb2024]"
+                      name="ConversionesWeb2024"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[ClienteID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[Segmento]"
+                      dataType="wstr"
+                      length="255"
+                      name="Segmento" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="255"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[FechaRegistro]"
+                      dataType="wstr"
+                      length="255"
+                      name="FechaRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[VisitasWeb2024]"
+                      dataType="r8"
+                      name="VisitasWeb2024" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output].ExternalColumns[ConversionesWeb2024]"
+                      dataType="r8"
+                      name="ConversionesWeb2024" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[ClienteID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[ClienteID]"
+                      name="ClienteID" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[Nombre]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[Segmento]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[Segmento]"
+                      name="Segmento" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[Region]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[Region]"
+                      name="Region" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[FechaRegistro]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[FechaRegistro]"
+                      name="FechaRegistro" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[VisitasWeb2024]"
+                      dataType="r8"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[VisitasWeb2024]"
+                      name="VisitasWeb2024" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[ConversionesWeb2024]"
+                      dataType="r8"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[ConversionesWeb2024]"
+                      name="ConversionesWeb2024" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination · stg_Clientes"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_Clientes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DW_AndinaRetailCorp]"
+                  connectionManagerRefId="Package.ConnectionManagers[DW_AndinaRetailCorp]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].Columns[Origen_ClienteID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_ClienteID"
+                      externalMetadataColumnId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ClienteID]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].Columns[Origen_Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Nombre"
+                      externalMetadataColumnId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Nombre]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].Columns[Origen_Segmento]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Segmento"
+                      externalMetadataColumnId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Segmento]"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Segmento]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].Columns[Origen_Region]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Region"
+                      externalMetadataColumnId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Region]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].Columns[Origen_FechaRegistro]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_FechaRegistro"
+                      externalMetadataColumnId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[FechaRegistro]"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_FechaRegistro]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].Columns[Origen_VisitasWeb2024]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_VisitasWeb2024"
+                      externalMetadataColumnId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[VisitasWeb2024]"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_VisitasWeb2024]" />
+                    <inputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].Columns[Origen_ConversionesWeb2024]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_ConversionesWeb2024"
+                      externalMetadataColumnId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ConversionesWeb2024]"
+                      lineageId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ConversionesWeb2024]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[FilaOrigen]"
+                      dataType="i4"
+                      name="FilaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Segmento]"
+                      dataType="wstr"
+                      length="255"
+                      name="Segmento" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="255"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[FechaRegistro]"
+                      dataType="wstr"
+                      length="255"
+                      name="FechaRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[VisitasWeb2024]"
+                      dataType="wstr"
+                      length="255"
+                      name="VisitasWeb2024" />
+                    <externalMetadataColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ConversionesWeb2024]"
+                      dataType="wstr"
+                      length="255"
+                      name="ConversionesWeb2024" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\02 Clientes a staging.Paths[Data Conversion Output]"
+              endId="Package\02 Clientes a staging\OLE DB Destination · stg_Clientes.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\02 Clientes a staging.Paths[Excel Source Output]"
+              endId="Package\02 Clientes a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\02 Clientes a staging\Excel Source · Clientes.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\03 Ventas a staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{FEBAF588-6ED4-45AF-923C-98B50C5C158E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="03 Ventas a staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\03 Ventas a staging\Data Conversion · texto Unicode"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion · texto Unicode"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[OrdenID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="OrdenID"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[OrdenID]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Fecha]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Fecha"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Fecha]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[ClienteID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ClienteID"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[ClienteID]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Categoria"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Categoria]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Producto]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Producto"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Producto]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Canal]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Canal"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Canal]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Cantidad]"
+                      cachedDataType="r8"
+                      cachedName="Cantidad"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[PrecioUnitario]"
+                      cachedDataType="cy"
+                      cachedName="PrecioUnitario"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[PrecioUnitario]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Total]"
+                      cachedDataType="cy"
+                      cachedName="Total"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Total]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Vendedor]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Vendedor"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Vendedor]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Region]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Region"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Region]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_OrdenID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_OrdenID]"
+                      name="Origen_OrdenID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[OrdenID]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Fecha]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Fecha]"
+                      name="Origen_Fecha"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Fecha]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ClienteID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ClienteID]"
+                      name="Origen_ClienteID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[ClienteID]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Categoria]"
+                      name="Origen_Categoria"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Categoria]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Producto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Producto]"
+                      name="Origen_Producto"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Producto]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Canal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Canal]"
+                      name="Origen_Canal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Canal]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Cantidad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Cantidad]"
+                      name="Origen_Cantidad"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Cantidad]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_PrecioUnitario]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_PrecioUnitario]"
+                      name="Origen_PrecioUnitario"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[PrecioUnitario]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Total]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Total]"
+                      name="Origen_Total"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Total]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Vendedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Vendedor]"
+                      name="Origen_Vendedor"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Vendedor]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Region]"
+                      name="Origen_Region"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Region]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\03 Ventas a staging\Excel Source · Ventas"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Excel Source · Ventas"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Ventas$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\03 Ventas a staging\Excel Source · Ventas.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Libro Andina 2024]"
+                  connectionManagerRefId="Package.ConnectionManagers[Libro Andina 2024]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[OrdenID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[OrdenID]"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[OrdenID]"
+                      name="OrdenID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Fecha]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Fecha]"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[ClienteID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[ClienteID]"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[ClienteID]"
+                      name="ClienteID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Categoria]"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Categoria]"
+                      name="Categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Producto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Producto]"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Producto]"
+                      name="Producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Canal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Canal]"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Canal]"
+                      name="Canal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Cantidad]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Cantidad]"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Cantidad]"
+                      name="Cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[PrecioUnitario]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[PrecioUnitario]"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[PrecioUnitario]"
+                      name="PrecioUnitario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Total]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Total]"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Total]"
+                      name="Total"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Vendedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Vendedor]"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Vendedor]"
+                      name="Vendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Region]"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].Columns[Region]"
+                      name="Region"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[OrdenID]"
+                      dataType="wstr"
+                      length="255"
+                      name="OrdenID" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Fecha]"
+                      dataType="wstr"
+                      length="255"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[ClienteID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Categoria]"
+                      dataType="wstr"
+                      length="255"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Producto]"
+                      dataType="wstr"
+                      length="255"
+                      name="Producto" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="255"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Cantidad]"
+                      dataType="r8"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[PrecioUnitario]"
+                      dataType="cy"
+                      name="PrecioUnitario" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Total]"
+                      dataType="cy"
+                      name="Total" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Vendedor]"
+                      dataType="wstr"
+                      length="255"
+                      name="Vendedor" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="255"
+                      name="Region" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[OrdenID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[OrdenID]"
+                      name="OrdenID" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Fecha]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[ClienteID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[ClienteID]"
+                      name="ClienteID" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Categoria]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Categoria]"
+                      name="Categoria" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Producto]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Producto]"
+                      name="Producto" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Canal]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Canal]"
+                      name="Canal" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Cantidad]"
+                      dataType="r8"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Cantidad]"
+                      name="Cantidad" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[PrecioUnitario]"
+                      dataType="cy"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[PrecioUnitario]"
+                      name="PrecioUnitario" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Total]"
+                      dataType="cy"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Total]"
+                      name="Total" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Vendedor]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Vendedor]"
+                      name="Vendedor" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Region]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[Region]"
+                      name="Region" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination · stg_Ventas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_Ventas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DW_AndinaRetailCorp]"
+                  connectionManagerRefId="Package.ConnectionManagers[DW_AndinaRetailCorp]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_OrdenID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_OrdenID"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[OrdenID]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_OrdenID]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_Fecha]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Fecha"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Fecha]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Fecha]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_ClienteID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_ClienteID"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_ClienteID]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_Categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Categoria"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Categoria]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Categoria]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_Producto]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Producto"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Producto]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Producto]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_Canal]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Canal"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Canal]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Canal]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_Cantidad]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Cantidad"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Cantidad]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_PrecioUnitario]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_PrecioUnitario"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[PrecioUnitario]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_PrecioUnitario]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_Total]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Total"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Total]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Total]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_Vendedor]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Vendedor"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Vendedor]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Vendedor]" />
+                    <inputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].Columns[Origen_Region]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Region"
+                      externalMetadataColumnId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      lineageId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Region]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[FilaOrigen]"
+                      dataType="i4"
+                      name="FilaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[OrdenID]"
+                      dataType="wstr"
+                      length="255"
+                      name="OrdenID" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Fecha]"
+                      dataType="wstr"
+                      length="255"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Categoria]"
+                      dataType="wstr"
+                      length="255"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Producto]"
+                      dataType="wstr"
+                      length="255"
+                      name="Producto" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="255"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad]"
+                      dataType="wstr"
+                      length="255"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[PrecioUnitario]"
+                      dataType="wstr"
+                      length="255"
+                      name="PrecioUnitario" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Total]"
+                      dataType="wstr"
+                      length="255"
+                      name="Total" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Vendedor]"
+                      dataType="wstr"
+                      length="255"
+                      name="Vendedor" />
+                    <externalMetadataColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="255"
+                      name="Region" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\03 Ventas a staging.Paths[Data Conversion Output]"
+              endId="Package\03 Ventas a staging\OLE DB Destination · stg_Ventas.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\03 Ventas a staging.Paths[Excel Source Output]"
+              endId="Package\03 Ventas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\03 Ventas a staging\Excel Source · Ventas.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\04 Finanzas a staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{67C22298-CC44-4545-92C5-08CA1E9BBAC3}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="04 Finanzas a staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion · texto Unicode"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Mes]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Mes"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[Mes]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[Ingresos]"
+                      cachedDataType="cy"
+                      cachedName="Ingresos"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[Ingresos]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[CostoVentas]"
+                      cachedDataType="cy"
+                      cachedName="CostoVentas"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[CostoVentas]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[GastosOperativos]"
+                      cachedDataType="cy"
+                      cachedName="GastosOperativos"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[GastosOperativos]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[UtilidadNeta]"
+                      cachedDataType="cy"
+                      cachedName="UtilidadNeta"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[UtilidadNeta]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[FlujoCaja]"
+                      cachedDataType="cy"
+                      cachedName="FlujoCaja"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[FlujoCaja]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[InversionesRealizadas]"
+                      cachedDataType="cy"
+                      cachedName="InversionesRealizadas"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[InversionesRealizadas]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input].Columns[RetornoInversion]"
+                      cachedDataType="r8"
+                      cachedName="RetornoInversion"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[RetornoInversion]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Mes]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Mes]"
+                      name="Origen_Mes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[Mes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Ingresos]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Ingresos]"
+                      name="Origen_Ingresos"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[Ingresos]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_CostoVentas]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_CostoVentas]"
+                      name="Origen_CostoVentas"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[CostoVentas]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_GastosOperativos]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_GastosOperativos]"
+                      name="Origen_GastosOperativos"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[GastosOperativos]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_UtilidadNeta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_UtilidadNeta]"
+                      name="Origen_UtilidadNeta"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[UtilidadNeta]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_FlujoCaja]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_FlujoCaja]"
+                      name="Origen_FlujoCaja"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[FlujoCaja]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_InversionesRealizadas]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_InversionesRealizadas]"
+                      name="Origen_InversionesRealizadas"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[InversionesRealizadas]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_RetornoInversion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_RetornoInversion]"
+                      name="Origen_RetornoInversion"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[RetornoInversion]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Excel Source · Finanzas_Mensual"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Finanzas_Mensual$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Libro Andina 2024]"
+                  connectionManagerRefId="Package.ConnectionManagers[Libro Andina 2024]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[Mes]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[Mes]"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[Mes]"
+                      name="Mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[Ingresos]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[Ingresos]"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[Ingresos]"
+                      name="Ingresos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[CostoVentas]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[CostoVentas]"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[CostoVentas]"
+                      name="CostoVentas"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[GastosOperativos]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[GastosOperativos]"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[GastosOperativos]"
+                      name="GastosOperativos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[UtilidadNeta]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[UtilidadNeta]"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[UtilidadNeta]"
+                      name="UtilidadNeta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[FlujoCaja]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[FlujoCaja]"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[FlujoCaja]"
+                      name="FlujoCaja"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[InversionesRealizadas]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[InversionesRealizadas]"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[InversionesRealizadas]"
+                      name="InversionesRealizadas"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[RetornoInversion]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[RetornoInversion]"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].Columns[RetornoInversion]"
+                      name="RetornoInversion"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[Mes]"
+                      dataType="wstr"
+                      length="255"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[Ingresos]"
+                      dataType="cy"
+                      name="Ingresos" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[CostoVentas]"
+                      dataType="cy"
+                      name="CostoVentas" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[GastosOperativos]"
+                      dataType="cy"
+                      name="GastosOperativos" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[UtilidadNeta]"
+                      dataType="cy"
+                      name="UtilidadNeta" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[FlujoCaja]"
+                      dataType="cy"
+                      name="FlujoCaja" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[InversionesRealizadas]"
+                      dataType="cy"
+                      name="InversionesRealizadas" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output].ExternalColumns[RetornoInversion]"
+                      dataType="r8"
+                      name="RetornoInversion" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[Mes]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[Mes]"
+                      name="Mes" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[Ingresos]"
+                      dataType="cy"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[Ingresos]"
+                      name="Ingresos" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[CostoVentas]"
+                      dataType="cy"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[CostoVentas]"
+                      name="CostoVentas" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[GastosOperativos]"
+                      dataType="cy"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[GastosOperativos]"
+                      name="GastosOperativos" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[UtilidadNeta]"
+                      dataType="cy"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[UtilidadNeta]"
+                      name="UtilidadNeta" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[FlujoCaja]"
+                      dataType="cy"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[FlujoCaja]"
+                      name="FlujoCaja" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[InversionesRealizadas]"
+                      dataType="cy"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[InversionesRealizadas]"
+                      name="InversionesRealizadas" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[RetornoInversion]"
+                      dataType="r8"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[RetornoInversion]"
+                      name="RetornoInversion" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination · stg_Finanzas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_Finanzas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DW_AndinaRetailCorp]"
+                  connectionManagerRefId="Package.ConnectionManagers[DW_AndinaRetailCorp]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].Columns[Origen_Mes]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Mes"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[Mes]"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Mes]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].Columns[Origen_Ingresos]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_Ingresos"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[Ingresos]"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_Ingresos]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].Columns[Origen_CostoVentas]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_CostoVentas"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[CostoVentas]"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_CostoVentas]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].Columns[Origen_GastosOperativos]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_GastosOperativos"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[GastosOperativos]"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_GastosOperativos]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].Columns[Origen_UtilidadNeta]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_UtilidadNeta"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[UtilidadNeta]"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_UtilidadNeta]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].Columns[Origen_FlujoCaja]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_FlujoCaja"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[FlujoCaja]"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_FlujoCaja]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].Columns[Origen_InversionesRealizadas]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_InversionesRealizadas"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[InversionesRealizadas]"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_InversionesRealizadas]" />
+                    <inputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].Columns[Origen_RetornoInversion]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Origen_RetornoInversion"
+                      externalMetadataColumnId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[RetornoInversion]"
+                      lineageId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output].Columns[Origen_RetornoInversion]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[FilaOrigen]"
+                      dataType="i4"
+                      name="FilaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[Mes]"
+                      dataType="wstr"
+                      length="255"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[Ingresos]"
+                      dataType="wstr"
+                      length="255"
+                      name="Ingresos" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[CostoVentas]"
+                      dataType="wstr"
+                      length="255"
+                      name="CostoVentas" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[GastosOperativos]"
+                      dataType="wstr"
+                      length="255"
+                      name="GastosOperativos" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[UtilidadNeta]"
+                      dataType="wstr"
+                      length="255"
+                      name="UtilidadNeta" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[FlujoCaja]"
+                      dataType="wstr"
+                      length="255"
+                      name="FlujoCaja" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[InversionesRealizadas]"
+                      dataType="wstr"
+                      length="255"
+                      name="InversionesRealizadas" />
+                    <externalMetadataColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input].ExternalColumns[RetornoInversion]"
+                      dataType="wstr"
+                      length="255"
+                      name="RetornoInversion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\04 Finanzas a staging.Paths[Data Conversion Output]"
+              endId="Package\04 Finanzas a staging\OLE DB Destination · stg_Finanzas.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\04 Finanzas a staging.Paths[Excel Source Output]"
+              endId="Package\04 Finanzas a staging\Data Conversion · texto Unicode.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\04 Finanzas a staging\Excel Source · Finanzas_Mensual.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\05 Validar y cargar DW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{183C0AB7-365F-45C6-9A42-E864A7999EC0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="05 Validar y cargar DW"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{82AF6EDC-72ED-4EAB-9840-D5B992E66868}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_CargarAndina N'SSIS 2022'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\06 Conciliar y comprobar FK"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{3934157A-877F-461E-90FA-D4485FC14566}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="06 Conciliar y comprobar FK"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{82AF6EDC-72ED-4EAB-9840-D5B992E66868}"
+          SQLTask:SqlStatementSource="IF EXISTS (SELECT 1 FROM dbo.etl_Bitacora WHERE CargaID=(SELECT MAX(CargaID) FROM dbo.etl_Bitacora) AND (Estado='FALLIDO' OR Extraidos&lt;&gt;Cargados+Rechazados+Excluidos)) THROW 51100,N'Falló el control de conciliación de la carga SSIS',1; IF EXISTS (SELECT 1 FROM sys.foreign_keys WHERE (OBJECT_NAME(parent_object_id) LIKE 'Fact%' OR OBJECT_NAME(parent_object_id) LIKE 'Dim%') AND (is_disabled=1 OR is_not_trusted=1)) THROW 51101,N'Hay una FK inactiva o no verificada',1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{1D165877-FC6D-4F65-974C-9AE75EE1CE7D\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{1D165877-FC6D-4F65-974C-9AE75EE1CE7D}"
+      DTS:From="Package\03 Ventas a staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{1D165877-FC6D-4F65-974C-9AE75EE1CE7D}"
+      DTS:To="Package\04 Finanzas a staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{2F3D19AD-5940-4D87-883B-4EA42770DEA4\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{2F3D19AD-5940-4D87-883B-4EA42770DEA4}"
+      DTS:From="Package\04 Finanzas a staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{2F3D19AD-5940-4D87-883B-4EA42770DEA4}"
+      DTS:To="Package\05 Validar y cargar DW" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{8BF06EF4-109D-4260-95A0-DD238F547009\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{8BF06EF4-109D-4260-95A0-DD238F547009}"
+      DTS:From="Package\01 Preparar staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{8BF06EF4-109D-4260-95A0-DD238F547009}"
+      DTS:To="Package\02 Clientes a staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B2C7CD29-056D-434D-9BDA-718012AE8551\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B2C7CD29-056D-434D-9BDA-718012AE8551}"
+      DTS:From="Package\02 Clientes a staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B2C7CD29-056D-434D-9BDA-718012AE8551}"
+      DTS:To="Package\03 Ventas a staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{CC0AAAFC-9BA6-422A-B8CF-B7ED434E1E14\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{CC0AAAFC-9BA6-422A-B8CF-B7ED434E1E14}"
+      DTS:From="Package\05 Validar y cargar DW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{CC0AAAFC-9BA6-422A-B8CF-B7ED434E1E14}"
+      DTS:To="Package\06 Conciliar y comprobar FK" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

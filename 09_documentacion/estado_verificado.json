@@ -1,0 +1,15 @@
+{
+  "olap": "El catálogo, el cubo y los tres grupos devolvieron estado Processed. Se ejecutaron diez consultas MDX. El resumen reproduce USD 705.113,80 de ventas, USD 2.331.474,57 de ingresos y 25.374 visitas. La prueba de granularidad devuelve actividad web únicamente en año y elimina ingresos contables en día.",
+  "powerbi": "El PBIP se abrió y actualizó en Power BI Desktop desde SQL Server y el CSV de K-means. El motor DAX reprodujo las métricas anuales, los doce meses y doce cruces segmento–categoría. El corte E-commerce devolvió USD 310.238,22 en ventas y mantuvo USD 2.331.474,57 de ingresos contables. Enero conserva las visitas anuales de 25.374 y muestra ambos crecimientos en blanco.",
+  "mineria": "El codo apuntó a k = 4. Se eligió k = 5 por Silhouette de 0,219672, el máximo con el umbral mínimo de tamaño, con siete clientes en el grupo menor. La inercia fue 283,6152 y PCA explicó 63,22 % de la varianza. Con semilla 42 se repitieron las asignaciones. El bajo coeficiente y la sensibilidad a otras semillas (ARI 0,57–0,78) justifican usar los grupos como exploración.",
+  "perfiles": [
+    ["Alto valor", 18, "USD 10.949,74 de gasto medio y 27,95 % de las ventas de muestra. Priorizar retención."],
+    ["Ticket alto", 7, "USD 1.712,41 de ticket medio y 4,43 órdenes en promedio. Probar seguimiento poscompra."],
+    ["Alta conversión web", 31, "13,91 % de conversión individual media. Probar campañas digitales segmentadas."],
+    ["Actividad media", 43, "USD 5.057,60 y 4,84 % de conversión media. Evaluar venta cruzada en productos afines."],
+    ["Alta visita web y baja compra", 21, "299,29 visitas y USD 2.187,99 medios. Investigar fricción con pruebas de navegación."]
+  ],
+  "carga": "La carga conserva 112 órdenes del equipo E-commerce en tienda física y registra tres órdenes anteriores a la fecha de alta comercial. Dos órdenes presentan ambas condiciones, de modo que 113 quedan marcadas. El proceso conserva los montos de la fuente.",
+  "cronograma_carga": "La bitácora del 25/11/2026 documenta la carga nativa mediante SSIS y recargas en Python con 982 filas de hechos, tres exclusiones y cero rechazos.",
+  "pruebas": "La conciliación comprobó nueve tablas de negocio y once llaves foráneas activas sin huérfanos. Los doce KPIs se reprodujeron desde Excel y SQL. Las recargas con la fuente íntegra conservaron 982 filas de hechos. Una prueba transaccional abrió una nueva versión de cliente y mantuvo dos órdenes de 2024 en la clave anterior. Tras verificar el resultado se revirtió el cambio. Las consultas de SSAS, el motor DAX y las 120 asignaciones únicas de K-means corroboran la integración."
+}

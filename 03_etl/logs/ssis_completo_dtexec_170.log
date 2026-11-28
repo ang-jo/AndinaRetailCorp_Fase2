@@ -1,0 +1,29 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  7:59:57 PM
+Info: 2026-11-25 19:59:57.87
+   Code: 0x4004300A
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Validation phase is beginning.
+End Info
+Warning: 2026-11-25 19:59:58.17
+   Code: 0x80049304
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Warning: Could not open global shared memory to communicate with performance DLL; data flow performance counters are not available.  To resolve, run this package as an administrator, or on the system's console.
+End Warning
+Error: 2026-11-25 19:59:58.18
+   Code: 0xC000F427
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: To run a SSIS package outside of SQL Server Data Tools you must install Standard Edition (64-bit) of Integration Services or higher.
+End Error
+Warning: 2026-11-25 19:59:58.18
+   Code: 0x80019002
+   Source: Andina_Excel_a_DW 
+   Description: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (1) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
+End Warning
+DTExec: The package execution returned DTSER_FAILURE (1).
+Started:  7:59:57 PM
+Finished: 7:59:58 PM
+Elapsed:  1.047 seconds

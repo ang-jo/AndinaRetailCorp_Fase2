@@ -1,0 +1,39 @@
+CALCULATE;
+CREATE MEMBER CURRENTCUBE.[Measures].[Margen bruto] AS
+  IIF([Measures].[Ingresos] = 0, NULL, ([Measures].[Ingresos] - [Measures].[Costo de ventas]) / [Measures].[Ingresos]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Margen neto] AS
+  IIF([Measures].[Ingresos] = 0, NULL, [Measures].[Utilidad neta] / [Measures].[Ingresos]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[ROI] AS
+  IIF([Measures].[Inversiones] = 0, NULL, [Measures].[Utilidad neta] / [Measures].[Inversiones]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Indice de gastos] AS
+  IIF([Measures].[Ingresos] = 0, NULL, [Measures].[Gastos operativos] / [Measures].[Ingresos]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Conversion web] AS
+  IIF([Measures].[Visitas web] = 0, NULL, [Measures].[Conversiones web] / [Measures].[Visitas web]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Actividad Web';
+CREATE MEMBER CURRENTCUBE.[Measures].[Clientes compradores] AS
+  COUNT(NONEMPTY(EXISTING [Cliente].[Cliente ID].[Cliente ID].Members, [Measures].[Ventas])),
+  FORMAT_STRING = '#,##0', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Ventas por cliente] AS
+  IIF([Measures].[Clientes compradores] = 0, NULL, [Measures].[Ventas] / [Measures].[Clientes compradores]),
+  FORMAT_STRING = '$#,##0.00', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Ticket promedio] AS
+  IIF([Measures].[Ordenes] = 0, NULL, [Measures].[Ventas] / [Measures].[Ordenes]),
+  FORMAT_STRING = '$#,##0.00', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Participacion canal] AS
+  IIF(([Measures].[Ventas], [Canal].[Canal].DefaultMember) = 0, NULL,
+  [Measures].[Ventas] / ([Measures].[Ventas], [Canal].[Canal].DefaultMember)),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Crecimiento ingresos mensual] AS
+  IIF([Tiempo].[Calendario].CurrentMember.Level IS [Tiempo].[Calendario].[Mes],
+    IIF(([Measures].[Ingresos], [Tiempo].[Calendario].CurrentMember.PrevMember) = 0, NULL,
+      [Measures].[Ingresos] / ([Measures].[Ingresos], [Tiempo].[Calendario].CurrentMember.PrevMember) - 1), NULL),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Crecimiento ventas mensual] AS
+  IIF([Tiempo].[Calendario].CurrentMember.Level IS [Tiempo].[Calendario].[Mes],
+    IIF(([Measures].[Ventas], [Tiempo].[Calendario].CurrentMember.PrevMember) = 0, NULL,
+      [Measures].[Ventas] / ([Measures].[Ventas], [Tiempo].[Calendario].CurrentMember.PrevMember) - 1), NULL),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Ventas';

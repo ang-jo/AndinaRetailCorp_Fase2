@@ -1,0 +1,17 @@
+INSPECCIÓN DEL PAQUETE REAL   Andina_Excel_a_DW.dtsx
+Formato serializado por SSIS 16.0.1000.6
+
+CONEXIONES  /  parámetros del paquete y asignaciones de origen y destino
+  DW_AndinaRetailCorp [OLEDB]
+    Data Source=.\SQLEXPRESS;Initial Catalog=DW_AndinaRetailCorp;Provider=MSOLEDBSQL;Integrated Security=SSPI;TrustServerCertificate=True;
+  Libro Andina 2024 [EXCEL]
+    Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Uni DMD\AndinaRetailCorp_Fase2\01_fuentes\datos_andina_retail_corp (2).xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES;IMEX=1";
+  Excel Source · Clientes -> Clientes$
+  OLE DB Destination · stg_Clientes -> [dbo].[stg_Clientes]
+  Excel Source · Ventas -> Ventas$
+  OLE DB Destination · coincidencia pendiente -> [dbo].[stg_Ventas]
+  OLE DB Destination · ventas con cliente -> [dbo].[stg_Ventas]
+  Excel Source · Finanzas_Mensual -> Finanzas_Mensual$
+  OLE DB Destination · exclusiones trazables -> [dbo].[stg_Finanzas]
+  OLE DB Destination · filas contables -> [dbo].[stg_Finanzas]
+

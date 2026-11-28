@@ -1,0 +1,4 @@
+SELECT { [Measures].[Ventas], [Measures].[Ordenes], [Measures].[Participacion canal] } ON COLUMNS,
+  NON EMPTY CrossJoin([Producto].[Categoria].[Categoria].Members, [Canal].[Canal].[Canal].Members) ON ROWS
+FROM [Andina Retail]
+WHERE ([Tiempo].[Calendario].[Semestre].&[20242])

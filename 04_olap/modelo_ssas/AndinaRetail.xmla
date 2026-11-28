@@ -1,0 +1,1367 @@
+<Alter AllowCreate="true" ObjectExpansion="ExpandFull" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <Object>
+    <DatabaseID>OLAP_AndinaRetailCorp</DatabaseID>
+  </Object>
+  <ObjectDefinition>
+    <Database xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500">
+      <ID>OLAP_AndinaRetailCorp</ID>
+      <Name>OLAP_AndinaRetailCorp</Name>
+      <Description>Constelación de ventas, finanzas y actividad web. Andina Retail Corp, ejercicio 2024.</Description>
+      <Language>3082</Language>
+      <Dimensions>
+        <Dimension>
+          <ID>Tiempo</ID>
+          <Name>Tiempo</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AndinaDSV</DataSourceViewID>
+          </Source>
+          <Type>Time</Type>
+          <Attributes>
+            <Attribute>
+              <ID>Dia</ID>
+              <Name>Dia</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Tiempo</TableID>
+                    <ColumnID>TiempoKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>10</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Tiempo</TableID>
+                  <ColumnID>FechaISO</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Mes</AttributeID>
+                  <RelationshipType>Rigid</RelationshipType>
+                  <Name>Mes</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Mes</ID>
+              <Name>Mes</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Tiempo</TableID>
+                    <ColumnID>MesKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>19</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Tiempo</TableID>
+                  <ColumnID>EtiquetaMes</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Trimestre</AttributeID>
+                  <RelationshipType>Rigid</RelationshipType>
+                  <Name>Trimestre</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Trimestre</ID>
+              <Name>Trimestre</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Tiempo</TableID>
+                    <ColumnID>TrimestreKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>12</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Tiempo</TableID>
+                  <ColumnID>EtiquetaTrimestre</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Semestre</AttributeID>
+                  <RelationshipType>Rigid</RelationshipType>
+                  <Name>Semestre</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Semestre</ID>
+              <Name>Semestre</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Tiempo</TableID>
+                    <ColumnID>SemestreKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>12</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Tiempo</TableID>
+                  <ColumnID>EtiquetaSemestre</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Anio</AttributeID>
+                  <RelationshipType>Rigid</RelationshipType>
+                  <Name>Anio</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Anio</ID>
+              <Name>Anio</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Tiempo</TableID>
+                    <ColumnID>Anio</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Calendario</ID>
+              <Name>Calendario</Name>
+              <Levels>
+                <Level>
+                  <ID>Anio</ID>
+                  <Name>Anio</Name>
+                  <SourceAttributeID>Anio</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Semestre</ID>
+                  <Name>Semestre</Name>
+                  <SourceAttributeID>Semestre</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Trimestre</ID>
+                  <Name>Trimestre</Name>
+                  <SourceAttributeID>Trimestre</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Mes</ID>
+                  <Name>Mes</Name>
+                  <SourceAttributeID>Mes</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Dia</ID>
+                  <Name>Dia</Name>
+                  <SourceAttributeID>Dia</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Cliente</ID>
+          <Name>Cliente</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AndinaDSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Cliente</ID>
+              <Name>Cliente</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Cliente</TableID>
+                    <ColumnID>ClienteKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>120</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Cliente</TableID>
+                  <ColumnID>Nombre</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Segmento</AttributeID>
+                  <Name>Segmento</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>ClienteID</AttributeID>
+                  <Name>Cliente ID</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Segmento</ID>
+              <Name>Segmento</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>60</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Cliente</TableID>
+                    <ColumnID>Segmento</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>ClienteID</ID>
+              <Name>Cliente ID</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>10</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Cliente</TableID>
+                    <ColumnID>ClienteID</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Segmento cliente</ID>
+              <Name>Segmento cliente</Name>
+              <Levels>
+                <Level>
+                  <ID>Segmento</ID>
+                  <Name>Segmento</Name>
+                  <SourceAttributeID>Segmento</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Cliente</ID>
+                  <Name>Cliente</Name>
+                  <SourceAttributeID>Cliente</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Producto</ID>
+          <Name>Producto</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AndinaDSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Producto</ID>
+              <Name>Producto</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Producto</TableID>
+                    <ColumnID>ProductoKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>120</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Producto</TableID>
+                  <ColumnID>NombreProducto</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Categoria</AttributeID>
+                  <Name>Categoria</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Categoria</ID>
+              <Name>Categoria</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Producto</TableID>
+                    <ColumnID>Categoria</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Categoria producto</ID>
+              <Name>Categoria producto</Name>
+              <Levels>
+                <Level>
+                  <ID>Categoria</ID>
+                  <Name>Categoria</Name>
+                  <SourceAttributeID>Categoria</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Producto</ID>
+                  <Name>Producto</Name>
+                  <SourceAttributeID>Producto</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Canal</ID>
+          <Name>Canal</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AndinaDSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Canal</ID>
+              <Name>Canal</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Canal</TableID>
+                    <ColumnID>CanalKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>60</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Canal</TableID>
+                  <ColumnID>NombreCanal</ColumnID>
+                </Source>
+              </NameColumn>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <ID>Vendedor</ID>
+          <Name>Vendedor</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AndinaDSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Equipo</ID>
+              <Name>Equipo</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Vendedor</TableID>
+                    <ColumnID>VendedorKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Vendedor</TableID>
+                  <ColumnID>NombreEquipo</ColumnID>
+                </Source>
+              </NameColumn>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <ID>Region</ID>
+          <Name>Region</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AndinaDSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Region</ID>
+              <Name>Region</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>Region</TableID>
+                    <ColumnID>RegionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>60</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>Region</TableID>
+                  <ColumnID>NombreRegion</ColumnID>
+                </Source>
+              </NameColumn>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Cubes>
+        <Cube>
+          <ID>AndinaRetail</ID>
+          <Name>Andina Retail</Name>
+          <Dimensions>
+            <Dimension>
+              <ID>Tiempo</ID>
+              <Name>Tiempo</Name>
+              <DimensionID>Tiempo</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Dia</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Mes</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Trimestre</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Semestre</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Anio</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Calendario</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Cliente</ID>
+              <Name>Cliente</Name>
+              <DimensionID>Cliente</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Cliente</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Segmento</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>ClienteID</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Segmento cliente</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Producto</ID>
+              <Name>Producto</Name>
+              <DimensionID>Producto</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Producto</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Categoria</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Categoria producto</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Canal</ID>
+              <Name>Canal</Name>
+              <DimensionID>Canal</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Canal</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>Vendedor</ID>
+              <Name>Vendedor</Name>
+              <DimensionID>Vendedor</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Equipo</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>RegionVenta</ID>
+              <Name>Region venta</Name>
+              <DimensionID>Region</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Region</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>RegionResidencia</ID>
+              <Name>Region residencia</Name>
+              <DimensionID>Region</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Region</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          <DefaultMeasure>[Measures].[Ventas]</DefaultMeasure>
+          <MeasureGroups>
+            <MeasureGroup>
+              <ID>Ventas</ID>
+              <Name>Ventas</Name>
+              <Measures>
+                <Measure>
+                  <ID>Ventas</ID>
+                  <Name>Ventas</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Ventas</TableID>
+                      <ColumnID>Total</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>$#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Ordenes</ID>
+                  <Name>Ordenes</Name>
+                  <AggregateFunction>Count</AggregateFunction>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Ventas</TableID>
+                      <ColumnID>VentaKey</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Unidades</ID>
+                  <Name>Unidades</Name>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Ventas</TableID>
+                      <ColumnID>Cantidad</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Tiempo</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Dia</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Ventas</TableID>
+                            <ColumnID>TiempoKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Cliente</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Cliente</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Ventas</TableID>
+                            <ColumnID>ClienteKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Producto</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Producto</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Ventas</TableID>
+                            <ColumnID>ProductoKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Canal</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Canal</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Ventas</TableID>
+                            <ColumnID>CanalKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Vendedor</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Equipo</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Ventas</TableID>
+                            <ColumnID>VendedorKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>RegionVenta</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Region</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Ventas</TableID>
+                            <ColumnID>RegionKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Ventas2024</ID>
+                  <Name>Ventas 2024</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>AndinaSQL</DataSourceID>
+                    <QueryDefinition>SELECT * FROM dbo.[FactVentas]</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                </Partition>
+              </Partitions>
+            </MeasureGroup>
+            <MeasureGroup>
+              <ID>Finanzas</ID>
+              <Name>Finanzas</Name>
+              <Measures>
+                <Measure>
+                  <ID>Ingresos</ID>
+                  <Name>Ingresos</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Finanzas</TableID>
+                      <ColumnID>Ingresos</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>$#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Costo de ventas</ID>
+                  <Name>Costo de ventas</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Finanzas</TableID>
+                      <ColumnID>CostoVentas</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>$#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Gastos operativos</ID>
+                  <Name>Gastos operativos</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Finanzas</TableID>
+                      <ColumnID>GastosOperativos</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>$#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Utilidad neta</ID>
+                  <Name>Utilidad neta</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Finanzas</TableID>
+                      <ColumnID>UtilidadNeta</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>$#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Flujo de caja</ID>
+                  <Name>Flujo de caja</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Finanzas</TableID>
+                      <ColumnID>FlujoCaja</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>$#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Inversiones</ID>
+                  <Name>Inversiones</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Finanzas</TableID>
+                      <ColumnID>InversionesRealizadas</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>$#,##0.00</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Tiempo</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Mes</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Finanzas</TableID>
+                            <ColumnID>MesKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Finanzas2024</ID>
+                  <Name>Finanzas 2024</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>AndinaSQL</DataSourceID>
+                    <QueryDefinition>SELECT * FROM dbo.[v_ssas_Finanzas]</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                </Partition>
+              </Partitions>
+            </MeasureGroup>
+            <MeasureGroup>
+              <ID>Web</ID>
+              <Name>Actividad Web</Name>
+              <Measures>
+                <Measure>
+                  <ID>Visitas web</ID>
+                  <Name>Visitas web</Name>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Web</TableID>
+                      <ColumnID>VisitasWeb</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Conversiones web</ID>
+                  <Name>Conversiones web</Name>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Web</TableID>
+                      <ColumnID>ConversionesWeb</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Registros web</ID>
+                  <Name>Registros web</Name>
+                  <AggregateFunction>Count</AggregateFunction>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>Web</TableID>
+                      <ColumnID>ActividadKey</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Tiempo</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Anio</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Web</TableID>
+                            <ColumnID>Anio</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Cliente</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Cliente</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Web</TableID>
+                            <ColumnID>ClienteKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>RegionResidencia</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Region</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>Web</TableID>
+                            <ColumnID>RegionKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Web2024</ID>
+                  <Name>Actividad Web 2024</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>AndinaSQL</DataSourceID>
+                    <QueryDefinition>SELECT * FROM dbo.[v_ssas_Web]</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                </Partition>
+              </Partitions>
+            </MeasureGroup>
+          </MeasureGroups>
+          <Source>
+            <DataSourceViewID>AndinaDSV</DataSourceViewID>
+          </Source>
+          <MdxScripts>
+            <MdxScript>
+              <ID>CalculosAndina</ID>
+              <Name>Calculos Andina</Name>
+              <Commands>
+                <Command>
+                  <Text>CALCULATE;
+CREATE MEMBER CURRENTCUBE.[Measures].[Margen bruto] AS
+  IIF([Measures].[Ingresos] = 0, NULL, ([Measures].[Ingresos] - [Measures].[Costo de ventas]) / [Measures].[Ingresos]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Margen neto] AS
+  IIF([Measures].[Ingresos] = 0, NULL, [Measures].[Utilidad neta] / [Measures].[Ingresos]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[ROI] AS
+  IIF([Measures].[Inversiones] = 0, NULL, [Measures].[Utilidad neta] / [Measures].[Inversiones]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Indice de gastos] AS
+  IIF([Measures].[Ingresos] = 0, NULL, [Measures].[Gastos operativos] / [Measures].[Ingresos]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Conversion web] AS
+  IIF([Measures].[Visitas web] = 0, NULL, [Measures].[Conversiones web] / [Measures].[Visitas web]),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Actividad Web';
+CREATE MEMBER CURRENTCUBE.[Measures].[Clientes compradores] AS
+  COUNT(NONEMPTY(EXISTING [Cliente].[Cliente ID].[Cliente ID].Members, [Measures].[Ventas])),
+  FORMAT_STRING = '#,##0', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Ventas por cliente] AS
+  IIF([Measures].[Clientes compradores] = 0, NULL, [Measures].[Ventas] / [Measures].[Clientes compradores]),
+  FORMAT_STRING = '$#,##0.00', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Ticket promedio] AS
+  IIF([Measures].[Ordenes] = 0, NULL, [Measures].[Ventas] / [Measures].[Ordenes]),
+  FORMAT_STRING = '$#,##0.00', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Participacion canal] AS
+  IIF(([Measures].[Ventas], [Canal].[Canal].DefaultMember) = 0, NULL,
+  [Measures].[Ventas] / ([Measures].[Ventas], [Canal].[Canal].DefaultMember)),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Crecimiento ingresos mensual] AS
+  IIF([Tiempo].[Calendario].CurrentMember.Level IS [Tiempo].[Calendario].[Mes],
+    IIF(([Measures].[Ingresos], [Tiempo].[Calendario].CurrentMember.PrevMember) = 0, NULL,
+      [Measures].[Ingresos] / ([Measures].[Ingresos], [Tiempo].[Calendario].CurrentMember.PrevMember) - 1), NULL),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Finanzas';
+CREATE MEMBER CURRENTCUBE.[Measures].[Crecimiento ventas mensual] AS
+  IIF([Tiempo].[Calendario].CurrentMember.Level IS [Tiempo].[Calendario].[Mes],
+    IIF(([Measures].[Ventas], [Tiempo].[Calendario].CurrentMember.PrevMember) = 0, NULL,
+      [Measures].[Ventas] / ([Measures].[Ventas], [Tiempo].[Calendario].CurrentMember.PrevMember) - 1), NULL),
+  FORMAT_STRING = '0.00%', ASSOCIATED_MEASURE_GROUP = 'Ventas';
+</Text>
+                </Command>
+              </Commands>
+            </MdxScript>
+          </MdxScripts>
+          <Kpis>
+            <Kpi>
+              <ID>Margen bruto</ID>
+              <Name>Margen bruto</Name>
+              <Description>Meta académica propuesta para seguimiento.</Description>
+              <AssociatedMeasureGroupID>Finanzas</AssociatedMeasureGroupID>
+              <Value>[Measures].[Margen bruto]</Value>
+              <Goal>0.42</Goal>
+              <Status>CASE WHEN ISEMPTY([Measures].[Margen bruto]) THEN NULL WHEN [Measures].[Margen bruto] &gt;= 0.42 THEN 1 WHEN [Measures].[Margen bruto] &gt;= 0.42 * 0.95 THEN 0 ELSE -1 END</Status>
+              <StatusGraphic>Traffic Light</StatusGraphic>
+            </Kpi>
+            <Kpi>
+              <ID>Margen neto</ID>
+              <Name>Margen neto</Name>
+              <Description>Meta académica propuesta para seguimiento.</Description>
+              <AssociatedMeasureGroupID>Finanzas</AssociatedMeasureGroupID>
+              <Value>[Measures].[Margen neto]</Value>
+              <Goal>0.27</Goal>
+              <Status>CASE WHEN ISEMPTY([Measures].[Margen neto]) THEN NULL WHEN [Measures].[Margen neto] &gt;= 0.27 THEN 1 WHEN [Measures].[Margen neto] &gt;= 0.27 * 0.95 THEN 0 ELSE -1 END</Status>
+              <StatusGraphic>Traffic Light</StatusGraphic>
+            </Kpi>
+            <Kpi>
+              <ID>ROI</ID>
+              <Name>ROI</Name>
+              <Description>Meta académica propuesta para seguimiento.</Description>
+              <AssociatedMeasureGroupID>Finanzas</AssociatedMeasureGroupID>
+              <Value>[Measures].[ROI]</Value>
+              <Goal>1.10</Goal>
+              <Status>CASE WHEN ISEMPTY([Measures].[ROI]) THEN NULL WHEN [Measures].[ROI] &gt;= 1.10 THEN 1 WHEN [Measures].[ROI] &gt;= 1.10 * 0.95 THEN 0 ELSE -1 END</Status>
+              <StatusGraphic>Traffic Light</StatusGraphic>
+            </Kpi>
+            <Kpi>
+              <ID>Conversion web</ID>
+              <Name>Conversion web</Name>
+              <Description>Meta académica propuesta para seguimiento.</Description>
+              <AssociatedMeasureGroupID>Web</AssociatedMeasureGroupID>
+              <Value>[Measures].[Conversion web]</Value>
+              <Goal>0.10</Goal>
+              <Status>CASE WHEN ISEMPTY([Measures].[Conversion web]) THEN NULL WHEN [Measures].[Conversion web] &gt;= 0.10 THEN 1 WHEN [Measures].[Conversion web] &gt;= 0.10 * 0.95 THEN 0 ELSE -1 END</Status>
+              <StatusGraphic>Traffic Light</StatusGraphic>
+            </Kpi>
+            <Kpi>
+              <ID>Ticket promedio</ID>
+              <Name>Ticket promedio</Name>
+              <Description>Meta académica propuesta para seguimiento.</Description>
+              <AssociatedMeasureGroupID>Ventas</AssociatedMeasureGroupID>
+              <Value>[Measures].[Ticket promedio]</Value>
+              <Goal>850</Goal>
+              <Status>CASE WHEN ISEMPTY([Measures].[Ticket promedio]) THEN NULL WHEN [Measures].[Ticket promedio] &gt;= 850 THEN 1 WHEN [Measures].[Ticket promedio] &gt;= 850 * 0.95 THEN 0 ELSE -1 END</Status>
+              <StatusGraphic>Traffic Light</StatusGraphic>
+            </Kpi>
+            <Kpi>
+              <ID>Crecimiento ventas</ID>
+              <Name>Crecimiento ventas</Name>
+              <Description>Meta académica propuesta para seguimiento.</Description>
+              <AssociatedMeasureGroupID>Ventas</AssociatedMeasureGroupID>
+              <Value>[Measures].[Crecimiento ventas mensual]</Value>
+              <Goal>0.05</Goal>
+              <Status>CASE WHEN ISEMPTY([Measures].[Crecimiento ventas mensual]) THEN NULL WHEN [Measures].[Crecimiento ventas mensual] &gt;= 0.05 THEN 1 WHEN [Measures].[Crecimiento ventas mensual] &gt;= 0.05 * 0.95 THEN 0 ELSE -1 END</Status>
+              <StatusGraphic>Traffic Light</StatusGraphic>
+            </Kpi>
+            <Kpi>
+              <ID>Crecimiento ingresos</ID>
+              <Name>Crecimiento ingresos</Name>
+              <Description>Meta académica propuesta para seguimiento.</Description>
+              <AssociatedMeasureGroupID>Finanzas</AssociatedMeasureGroupID>
+              <Value>[Measures].[Crecimiento ingresos mensual]</Value>
+              <Goal>0.05</Goal>
+              <Status>CASE WHEN ISEMPTY([Measures].[Crecimiento ingresos mensual]) THEN NULL WHEN [Measures].[Crecimiento ingresos mensual] &gt;= 0.05 THEN 1 WHEN [Measures].[Crecimiento ingresos mensual] &gt;= 0.05 * 0.95 THEN 0 ELSE -1 END</Status>
+              <StatusGraphic>Traffic Light</StatusGraphic>
+            </Kpi>
+          </Kpis>
+        </Cube>
+      </Cubes>
+      <DataSources>
+        <DataSource xsi:type="RelationalDataSource">
+          <ID>AndinaSQL</ID>
+          <Name>DW Andina Retail</Name>
+          <ConnectionString>Provider=MSOLEDBSQL;Data Source=.\SQLEXPRESS;Initial Catalog=DW_AndinaRetailCorp;Integrated Security=SSPI;TrustServerCertificate=True</ConnectionString>
+          <ImpersonationInfo>
+            <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>
+          </ImpersonationInfo>
+          <Timeout>PT0S</Timeout>
+        </DataSource>
+      </DataSources>
+      <DataSourceViews>
+        <DataSourceView>
+          <ID>AndinaDSV</ID>
+          <Name>Constelacion Andina</Name>
+          <DataSourceID>AndinaSQL</DataSourceID>
+          <Schema>
+            <xs:schema id="AndinaDSV" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+              <xs:element name="AndinaDSV" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+                <xs:complexType>
+                  <xs:choice minOccurs="0" maxOccurs="unbounded">
+                    <xs:element name="Tiempo" msprop:DbTableName="v_ssas_Tiempo" msprop:FriendlyName="v_ssas_Tiempo" msprop:TableType="View" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="TiempoKey" type="xs:int" />
+                          <xs:element name="Fecha" type="xs:dateTime" />
+                          <xs:element name="FechaISO" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="10" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="Anio" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="SemestreKey" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="EtiquetaSemestre" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="12" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="TrimestreKey" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="EtiquetaTrimestre" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="12" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="MesKey" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="EtiquetaMes" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="19" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Cliente" msprop:DbTableName="DimCliente" msprop:FriendlyName="DimCliente" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ClienteKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="ClienteID">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="10" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="Nombre">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="120" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="Segmento">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="60" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="RegionResidenciaKey" type="xs:int" />
+                          <xs:element name="RegionResidencia">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="60" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="FechaRegistro" type="xs:dateTime" />
+                          <xs:element name="AntiguedadAnios" type="xs:short" />
+                          <xs:element name="VigenciaDesde" type="xs:dateTime" />
+                          <xs:element name="VigenciaHasta" type="xs:dateTime" minOccurs="0" />
+                          <xs:element name="EsActual" type="xs:boolean" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Producto" msprop:DbTableName="DimProducto" msprop:FriendlyName="DimProducto" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ProductoKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="NombreProducto">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="120" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="Categoria">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="80" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="PrecioReferencia" type="xs:decimal" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Canal" msprop:DbTableName="DimCanal" msprop:FriendlyName="DimCanal" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="CanalKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="NombreCanal">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="60" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Vendedor" msprop:DbTableName="DimVendedor" msprop:FriendlyName="DimVendedor" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="VendedorKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="NombreEquipo">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="100" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="Sede">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="100" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Region" msprop:DbTableName="DimRegion" msprop:FriendlyName="DimRegion" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="RegionKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="NombreRegion">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="60" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Ventas" msprop:DbTableName="FactVentas" msprop:FriendlyName="FactVentas" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="VentaKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="OrdenID">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="10" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="TiempoKey" type="xs:int" />
+                          <xs:element name="ClienteKey" type="xs:int" />
+                          <xs:element name="ProductoKey" type="xs:int" />
+                          <xs:element name="CanalKey" type="xs:int" />
+                          <xs:element name="VendedorKey" type="xs:int" />
+                          <xs:element name="RegionKey" type="xs:int" />
+                          <xs:element name="Cantidad" type="xs:int" />
+                          <xs:element name="PrecioUnitario" type="xs:decimal" />
+                          <xs:element name="Total" type="xs:decimal" />
+                          <xs:element name="FlagCalidad" type="xs:boolean" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Finanzas" msprop:DbTableName="v_ssas_Finanzas" msprop:FriendlyName="v_ssas_Finanzas" msprop:TableType="View" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="FinanzasKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="TiempoKey" type="xs:int" />
+                          <xs:element name="MesKey" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="Ingresos" type="xs:decimal" />
+                          <xs:element name="CostoVentas" type="xs:decimal" />
+                          <xs:element name="GastosOperativos" type="xs:decimal" />
+                          <xs:element name="UtilidadNeta" type="xs:decimal" />
+                          <xs:element name="FlujoCaja" type="xs:decimal" />
+                          <xs:element name="InversionesRealizadas" type="xs:decimal" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Web" msprop:DbTableName="v_ssas_Web" msprop:FriendlyName="v_ssas_Web" msprop:TableType="View" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ActividadKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="ClienteKey" type="xs:int" />
+                          <xs:element name="TiempoKey" type="xs:int" />
+                          <xs:element name="Anio" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="RegionKey" type="xs:int" />
+                          <xs:element name="VisitasWeb" type="xs:int" />
+                          <xs:element name="ConversionesWeb" type="xs:int" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:choice>
+                </xs:complexType>
+                <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Tiempo" />
+                  <xs:field xpath="TiempoKey" />
+                </xs:unique>
+                <xs:unique name="Cliente_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Cliente" />
+                  <xs:field xpath="ClienteKey" />
+                </xs:unique>
+                <xs:unique name="Producto_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Producto" />
+                  <xs:field xpath="ProductoKey" />
+                </xs:unique>
+                <xs:unique name="Canal_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Canal" />
+                  <xs:field xpath="CanalKey" />
+                </xs:unique>
+                <xs:unique name="Vendedor_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Vendedor" />
+                  <xs:field xpath="VendedorKey" />
+                </xs:unique>
+                <xs:unique name="Region_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Region" />
+                  <xs:field xpath="RegionKey" />
+                </xs:unique>
+                <xs:unique name="Ventas_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Ventas" />
+                  <xs:field xpath="VentaKey" />
+                </xs:unique>
+                <xs:unique name="Finanzas_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Finanzas" />
+                  <xs:field xpath="FinanzasKey" />
+                </xs:unique>
+                <xs:unique name="Web_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//Web" />
+                  <xs:field xpath="ActividadKey" />
+                </xs:unique>
+              </xs:element>
+              <xs:annotation>
+                <xs:appinfo>
+                  <msdata:Relationship name="FK_Ventas_Tiempo" msdata:parent="Tiempo" msdata:child="Ventas" msdata:parentkey="TiempoKey" msdata:childkey="TiempoKey" />
+                  <msdata:Relationship name="FK_Ventas_Cliente" msdata:parent="Cliente" msdata:child="Ventas" msdata:parentkey="ClienteKey" msdata:childkey="ClienteKey" />
+                  <msdata:Relationship name="FK_Ventas_Producto" msdata:parent="Producto" msdata:child="Ventas" msdata:parentkey="ProductoKey" msdata:childkey="ProductoKey" />
+                  <msdata:Relationship name="FK_Ventas_Canal" msdata:parent="Canal" msdata:child="Ventas" msdata:parentkey="CanalKey" msdata:childkey="CanalKey" />
+                  <msdata:Relationship name="FK_Ventas_Vendedor" msdata:parent="Vendedor" msdata:child="Ventas" msdata:parentkey="VendedorKey" msdata:childkey="VendedorKey" />
+                  <msdata:Relationship name="FK_Ventas_Region" msdata:parent="Region" msdata:child="Ventas" msdata:parentkey="RegionKey" msdata:childkey="RegionKey" />
+                  <msdata:Relationship name="FK_Finanzas_Tiempo" msdata:parent="Tiempo" msdata:child="Finanzas" msdata:parentkey="TiempoKey" msdata:childkey="TiempoKey" />
+                  <msdata:Relationship name="FK_Web_Tiempo" msdata:parent="Tiempo" msdata:child="Web" msdata:parentkey="TiempoKey" msdata:childkey="TiempoKey" />
+                  <msdata:Relationship name="FK_Web_Cliente" msdata:parent="Cliente" msdata:child="Web" msdata:parentkey="ClienteKey" msdata:childkey="ClienteKey" />
+                  <msdata:Relationship name="FK_Web_Region" msdata:parent="Region" msdata:child="Web" msdata:parentkey="RegionKey" msdata:childkey="RegionKey" />
+                  <msdata:Relationship name="FK_Cliente_Region" msdata:parent="Region" msdata:child="Cliente" msdata:parentkey="RegionKey" msdata:childkey="RegionResidenciaKey" />
+                </xs:appinfo>
+              </xs:annotation>
+            </xs:schema>
+            <AndinaDSV xmlns="" />
+          </Schema>
+        </DataSourceView>
+      </DataSourceViews>
+    </Database>
+  </ObjectDefinition>
+</Alter>

@@ -1,0 +1,19 @@
+INSPECCIÓN DEL PAQUETE REAL   Andina_Excel_a_DW_compatible.dtsx
+Formato serializado por SSIS 16.0.1000.6
+
+CONTROL FLOW  /  tareas y precedencia por éxito
+  01 Preparar staging [Microsoft.ExecuteSQLTask]
+    EXEC dbo.usp_PrepararCarga N'SSIS 2022'
+  02 Clientes a staging [Microsoft.Pipeline]
+  03 Ventas a staging [Microsoft.Pipeline]
+  04 Finanzas a staging [Microsoft.Pipeline]
+  05 Validar y cargar DW [Microsoft.ExecuteSQLTask]
+    EXEC dbo.usp_CargarAndina N'SSIS 2022'
+  06 Conciliar y comprobar FK [Microsoft.ExecuteSQLTask]
+
+  01 Preparar staging -> 02 Clientes a staging
+  02 Clientes a staging -> 03 Ventas a staging
+  03 Ventas a staging -> 04 Finanzas a staging
+  04 Finanzas a staging -> 05 Validar y cargar DW
+  05 Validar y cargar DW -> 06 Conciliar y comprobar FK
+

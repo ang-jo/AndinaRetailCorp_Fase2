@@ -1,0 +1,15 @@
+INSPECCIÓN DEL PAQUETE REAL   Andina_Excel_a_DW.dtsx
+Formato serializado por SSIS 16.0.1000.6
+
+DATA FLOW  /  04 Finanzas a staging
+  Conditional Split · mes o descarte [Microsoft.ConditionalSplit]
+    ISNULL(Origen_Mes) ?  TRUE  : (LEN(TRIM(Origen_Mes)) == 0 || UPPER(LEFT(TRIM(Origen_Mes),4)) == "NOTA")
+  Data Conversion · texto Unicode [Microsoft.DataConvert]
+  Excel Source · Finanzas_Mensual [Microsoft.ExcelSource]
+  OLE DB Destination · exclusiones trazables [Microsoft.OLEDBDestination]
+  OLE DB Destination · filas contables [Microsoft.OLEDBDestination]
+  Conditional Split · mes o descarte -> OLE DB Destination · filas contables
+  Data Conversion · texto Unicode -> Conditional Split · mes o descarte
+  Conditional Split · mes o descarte -> OLE DB Destination · exclusiones trazables
+  Excel Source · Finanzas_Mensual -> Data Conversion · texto Unicode
+

@@ -1,0 +1,6 @@
+Cluster,NombreCluster,Clientes,MontoTotalComprado,NumeroOrdenes,TicketPromedio,VisitasWeb,TasaConversionWeb,Recomendacion,MontoAcumuladoUSD,ParticipacionEnVentas
+1,Compradores de alto valor,18,10949.7366667,10.3888888889,1083.79669261,252.833333333,0.07838414725,Probar beneficios de fidelización y medir compras incrementales frente a un grupo de control.,197095.26,0.279522624575
+2,Compradores de ticket alto,7,7287.47,4.42857142857,1712.40523786,202,0.0922081727,Probar comunicaciones sobre categorías de alto valor y medir respuesta.,51012.29,0.0723461801485
+3,Alta conversión web,31,6244.56225806,8.06451612903,790.380120226,246.741935484,0.139128385239,Probar ofertas digitales con medición de margen e incremento de conversiones.,193581.43,0.274539272951
+4,Compradores de actividad media,43,5057.60488372,6.74418604651,761.230992419,127.325581395,0.048360536714,Probar venta cruzada y medir cambios en frecuencia y ticket.,217477.01,0.308428242363
+5,Alta visita web y baja compra,21,2187.99095238,4.38095238095,517.869568952,299.285714286,0.0831438815619,Probar seguimiento digital y medir compras incrementales con un experimento A/B.,45947.81,0.065163679962

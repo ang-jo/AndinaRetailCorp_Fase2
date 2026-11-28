@@ -1,0 +1,3 @@
+SELECT { [Measures].[Ventas], [Measures].[Ventas por cliente], [Measures].[Ticket promedio] } ON COLUMNS,
+  NON EMPTY CrossJoin([Cliente].[Segmento].[Segmento].Members, [Producto].[Categoria].[Categoria].Members) ON ROWS
+FROM [Andina Retail]

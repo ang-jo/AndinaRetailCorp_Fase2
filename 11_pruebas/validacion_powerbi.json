@@ -1,0 +1,195 @@
+{
+  "Estado": "Conciliado con SQL Server",
+  "Servidor": ".\\SQLEXPRESS",
+  "PowerBI": {
+    "[Ingresos]": 2331474.57,
+    "[Utilidad]": 627266.4,
+    "[Ventas]": 705113.8,
+    "[MargenBruto]": 0.41568081096419585,
+    "[MargenNeto]": 0.26904278008059085,
+    "[ROI]": 1.0670897374764197,
+    "[Flujo]": 450917.68,
+    "[GastosRatio]": 0.14663803088360516,
+    "[Ordenes]": 850,
+    "[Clientes]": 120,
+    "[Visitas]": 25374,
+    "[Conversiones]": 2285,
+    "[Conversion]": 0.0900528099629542,
+    "[VentaCliente]": 5875.948333333334,
+    "[Ticket]": 829.5456470588235,
+    "[ClienteCluster]": 120,
+    "[VisitasConFiltroEnero]": 25374,
+    "[CrecimientoIngresosEnero]": null,
+    "[CrecimientoVentasEnero]": null,
+    "[VentasEcommerce]": 310238.22,
+    "[CuotaEcommerce]": 0.43998319136570574,
+    "[FinanzasAlFiltrarCanal]": 2331474.57
+  },
+  "SQL": {
+    "Ingresos": 2331474.57,
+    "Utilidad": 627266.40,
+    "Ventas": 705113.80,
+    "MargenBruto": 0.415680,
+    "MargenNeto": 0.269042,
+    "ROI": 1.067089,
+    "Flujo": 450917.68,
+    "GastosRatio": 0.146638,
+    "Ordenes": 850,
+    "Clientes": 120,
+    "Visitas": 25374,
+    "Conversiones": 2285,
+    "Conversion": 0.090052809962,
+    "VentaCliente": 5875.948333,
+    "Ticket": 829.545647,
+    "VentasEcommerce": 310238.22,
+    "CuotaEcommerce": 0.439983
+  },
+  "CrecimientosMensuales": [
+    {
+      "DimMes[InicioMes]": "2024-01-01T00:00:00",
+      "[Ventas]": 64264.33,
+      "[Ingresos]": 197234.96,
+      "[CrecimientoVentas]": null,
+      "[CrecimientoIngresos]": null
+    },
+    {
+      "DimMes[InicioMes]": "2024-02-01T00:00:00",
+      "[Ventas]": 53361.01,
+      "[Ingresos]": 175650.19,
+      "[CrecimientoVentas]": -0.16966363766649398,
+      "[CrecimientoIngresos]": -0.10943683614710085
+    },
+    {
+      "DimMes[InicioMes]": "2024-03-01T00:00:00",
+      "[Ventas]": 63572.21,
+      "[Ingresos]": 183856.11,
+      "[CrecimientoVentas]": 0.19136069575894454,
+      "[CrecimientoIngresos]": 0.04671739893933496
+    },
+    {
+      "DimMes[InicioMes]": "2024-04-01T00:00:00",
+      "[Ventas]": 66338.79,
+      "[Ingresos]": 182348.38,
+      "[CrecimientoVentas]": 0.043518701017315496,
+      "[CrecimientoIngresos]": -0.008200597739177563
+    },
+    {
+      "DimMes[InicioMes]": "2024-05-01T00:00:00",
+      "[Ventas]": 51185.46,
+      "[Ingresos]": 197002.42,
+      "[CrecimientoVentas]": -0.2284233703991284,
+      "[CrecimientoIngresos]": 0.08036287462493502
+    },
+    {
+      "DimMes[InicioMes]": "2024-06-01T00:00:00",
+      "[Ventas]": 69229.4,
+      "[Ingresos]": 186309.85,
+      "[CrecimientoVentas]": 0.3525208135279041,
+      "[CrecimientoIngresos]": -0.054276338331275355
+    },
+    {
+      "DimMes[InicioMes]": "2024-07-01T00:00:00",
+      "[Ventas]": 59961.86,
+      "[Ingresos]": 178297.13,
+      "[CrecimientoVentas]": -0.1338671142607042,
+      "[CrecimientoIngresos]": -0.04300749530956093
+    },
+    {
+      "DimMes[InicioMes]": "2024-08-01T00:00:00",
+      "[Ventas]": 54217.18,
+      "[Ingresos]": 169484.8,
+      "[CrecimientoVentas]": -0.09580556707213553,
+      "[CrecimientoIngresos]": -0.049424968309921845
+    },
+    {
+      "DimMes[InicioMes]": "2024-09-01T00:00:00",
+      "[Ventas]": 49301.34,
+      "[Ingresos]": 193022.45,
+      "[CrecimientoVentas]": -0.09066941511897159,
+      "[CrecimientoIngresos]": 0.13887764566498012
+    },
+    {
+      "DimMes[InicioMes]": "2024-10-01T00:00:00",
+      "[Ventas]": 73498.4,
+      "[Ingresos]": 177797.94,
+      "[CrecimientoVentas]": 0.4907992358828381,
+      "[CrecimientoIngresos]": -0.07887429674631116
+    },
+    {
+      "DimMes[InicioMes]": "2024-11-01T00:00:00",
+      "[Ventas]": 69633.36,
+      "[Ingresos]": 258969.71,
+      "[CrecimientoVentas]": -0.05258672297628239,
+      "[CrecimientoIngresos]": 0.45653942897201166
+    },
+    {
+      "DimMes[InicioMes]": "2024-12-01T00:00:00",
+      "[Ventas]": 30550.46,
+      "[Ingresos]": 231500.63,
+      "[CrecimientoVentas]": -0.561266898509565,
+      "[CrecimientoIngresos]": -0.1060706288777942
+    }
+  ],
+  "VentasPorSegmentoCategoria": [
+    {
+      "DimCliente[Segmento]": "Pyme",
+      "DimProducto[Categoria]": "Línea Blanca",
+      "[Ventas]": 95335.51
+    },
+    {
+      "DimCliente[Segmento]": "Consumidor",
+      "DimProducto[Categoria]": "Línea Blanca",
+      "[Ventas]": 85600.77
+    },
+    {
+      "DimCliente[Segmento]": "Corporativo",
+      "DimProducto[Categoria]": "Línea Blanca",
+      "[Ventas]": 55432.0
+    },
+    {
+      "DimCliente[Segmento]": "Pyme",
+      "DimProducto[Categoria]": "Hogar",
+      "[Ventas]": 83193.91
+    },
+    {
+      "DimCliente[Segmento]": "Consumidor",
+      "DimProducto[Categoria]": "Hogar",
+      "[Ventas]": 50870.27
+    },
+    {
+      "DimCliente[Segmento]": "Corporativo",
+      "DimProducto[Categoria]": "Hogar",
+      "[Ventas]": 44895.53
+    },
+    {
+      "DimCliente[Segmento]": "Pyme",
+      "DimProducto[Categoria]": "Electrónica",
+      "[Ventas]": 68794.74
+    },
+    {
+      "DimCliente[Segmento]": "Consumidor",
+      "DimProducto[Categoria]": "Electrónica",
+      "[Ventas]": 67469.54
+    },
+    {
+      "DimCliente[Segmento]": "Corporativo",
+      "DimProducto[Categoria]": "Electrónica",
+      "[Ventas]": 67534.82
+    },
+    {
+      "DimCliente[Segmento]": "Pyme",
+      "DimProducto[Categoria]": "Cómputo",
+      "[Ventas]": 30849.68
+    },
+    {
+      "DimCliente[Segmento]": "Consumidor",
+      "DimProducto[Categoria]": "Cómputo",
+      "[Ventas]": 32798.31
+    },
+    {
+      "DimCliente[Segmento]": "Corporativo",
+      "DimProducto[Categoria]": "Cómputo",
+      "[Ventas]": 22338.72
+    }
+  ]
+}

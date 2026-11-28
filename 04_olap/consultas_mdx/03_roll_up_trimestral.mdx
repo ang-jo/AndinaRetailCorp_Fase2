@@ -1,0 +1,3 @@
+SELECT { [Measures].[Ventas], [Measures].[Ingresos], [Measures].[Margen neto] } ON COLUMNS,
+  Descendants([Tiempo].[Calendario].[Anio].&[2024], [Tiempo].[Calendario].[Trimestre]) ON ROWS
+FROM [Andina Retail]

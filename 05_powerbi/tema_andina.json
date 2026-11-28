@@ -1,0 +1,27 @@
+{
+  "name": "Andina Retail",
+  "dataColors": [
+    "#087B77",
+    "#2262A7",
+    "#E48D45",
+    "#6756AD",
+    "#418C8F",
+    "#BD6271"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#102837",
+  "tableAccent": "#087B77",
+  "good": "#057451",
+  "neutral": "#9A5600",
+  "bad": "#9C3847",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#102837"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#102837"
+    }
+  }
+}

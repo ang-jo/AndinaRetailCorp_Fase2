@@ -1,0 +1,19 @@
+INSPECCIÓN DEL PAQUETE REAL   Andina_Excel_a_DW.dtsx
+Formato serializado por SSIS 16.0.1000.6
+
+DATA FLOW  /  03 Ventas a staging
+  Data Conversion · texto Unicode [Microsoft.DataConvert]
+  Derived Column · ClienteID [Microsoft.DerivedColumn]
+    UPPER(TRIM(Origen_ClienteID))
+  Excel Source · Ventas [Microsoft.ExcelSource]
+  Lookup · ClienteID en staging [Microsoft.Lookup]
+    ClienteID
+    SELECT DISTINCT CONVERT(nvarchar(255),UPPER(TRIM(ClienteID))) AS ClienteID FROM dbo.stg_Clientes WHERE ClienteID IS NOT NULL;
+  OLE DB Destination · coincidencia pendiente [Microsoft.OLEDBDestination]
+  OLE DB Destination · ventas con cliente [Microsoft.OLEDBDestination]
+  Data Conversion · texto Unicode -> Derived Column · ClienteID
+  Derived Column · ClienteID -> Lookup · ClienteID en staging
+  Excel Source · Ventas -> Data Conversion · texto Unicode
+  Lookup · ClienteID en staging -> OLE DB Destination · ventas con cliente
+  Lookup · ClienteID en staging -> OLE DB Destination · coincidencia pendiente
+

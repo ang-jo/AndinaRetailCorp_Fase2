@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Andina Retail Corp"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2a5b9c79-9191-4877-b7d4-20b225ce458f"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "inicio": "2026-11-25T19:46:12-06:00",
+  "archivo": "datos_andina_retail_corp (2).xlsx",
+  "modo": "perfil",
+  "sha256": "7e9568e2704317a3ae3cdaaccfa0a6c8e7cdbac1d1ca922c02060578e5fa7a8a",
+  "filas_extraidas_por_hoja": {
+    "Clientes": 120,
+    "Ventas": 850,
+    "Finanzas_Mensual": 15
+  },
+  "estado": "finalizado",
+  "fin": "2026-11-25T19:46:12-06:00",
+  "duracion_segundos": 0.191
+}

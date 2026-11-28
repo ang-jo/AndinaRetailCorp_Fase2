@@ -1,0 +1,119 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  7:59:58 PM
+Info: 2026-11-25 19:59:58.93
+   Code: 0x4004300A
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Validation phase is beginning.
+End Info
+Warning: 2026-11-25 19:59:59.27
+   Code: 0x80049304
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Warning: Could not open global shared memory to communicate with performance DLL; data flow performance counters are not available.  To resolve, run this package as an administrator, or on the system's console.
+End Warning
+Info: 2026-11-25 19:59:59.28
+   Code: 0x40043006
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Prepare for Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.30
+   Code: 0x40043007
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Pre-Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.30
+   Code: 0x4004300C
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.34
+   Code: 0x40043008
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Post Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.34
+   Code: 0x4004300B
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: "OLE DB Destination · stg_Clientes" wrote 120 rows.
+End Info
+Info: 2026-11-25 19:59:59.34
+   Code: 0x40043009
+   Source: 02 Clientes a staging SSIS.Pipeline
+   Description: Cleanup phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.34
+   Code: 0x4004300A
+   Source: 03 Ventas a staging SSIS.Pipeline
+   Description: Validation phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.37
+   Code: 0x40043006
+   Source: 03 Ventas a staging SSIS.Pipeline
+   Description: Prepare for Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.38
+   Code: 0x40043007
+   Source: 03 Ventas a staging SSIS.Pipeline
+   Description: Pre-Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.40
+   Code: 0x4004300C
+   Source: 03 Ventas a staging SSIS.Pipeline
+   Description: Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.75
+   Code: 0x40043008
+   Source: 03 Ventas a staging SSIS.Pipeline
+   Description: Post Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.75
+   Code: 0x4004300B
+   Source: 03 Ventas a staging SSIS.Pipeline
+   Description: "OLE DB Destination · stg_Ventas" wrote 850 rows.
+End Info
+Info: 2026-11-25 19:59:59.75
+   Code: 0x40043009
+   Source: 03 Ventas a staging SSIS.Pipeline
+   Description: Cleanup phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.75
+   Code: 0x4004300A
+   Source: 04 Finanzas a staging SSIS.Pipeline
+   Description: Validation phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.77
+   Code: 0x40043006
+   Source: 04 Finanzas a staging SSIS.Pipeline
+   Description: Prepare for Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.78
+   Code: 0x40043007
+   Source: 04 Finanzas a staging SSIS.Pipeline
+   Description: Pre-Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.78
+   Code: 0x4004300C
+   Source: 04 Finanzas a staging SSIS.Pipeline
+   Description: Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.79
+   Code: 0x40043008
+   Source: 04 Finanzas a staging SSIS.Pipeline
+   Description: Post Execute phase is beginning.
+End Info
+Info: 2026-11-25 19:59:59.79
+   Code: 0x4004300B
+   Source: 04 Finanzas a staging SSIS.Pipeline
+   Description: "OLE DB Destination · stg_Finanzas" wrote 15 rows.
+End Info
+Info: 2026-11-25 19:59:59.79
+   Code: 0x40043009
+   Source: 04 Finanzas a staging SSIS.Pipeline
+   Description: Cleanup phase is beginning.
+End Info
+DTExec: The package execution returned DTSER_SUCCESS (0).
+Started:  7:59:58 PM
+Finished: 8:00:00 PM
+Elapsed:  2.093 seconds

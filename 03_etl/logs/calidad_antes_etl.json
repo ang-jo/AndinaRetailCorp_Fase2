@@ -1,0 +1,681 @@
+{
+  "hoja_contexto": "Referencia descriptiva. Excluida del staging.",
+  "fuente_cruda": {
+    "Clientes": {
+      "filas_exploradas": 120,
+      "duplicados_fila_completa_exceso": 0,
+      "nulos_por_columna": {
+        "ClienteID": 0,
+        "Nombre": 0,
+        "Segmento": 0,
+        "Region": 0,
+        "FechaRegistro": 0,
+        "VisitasWeb2024": 0,
+        "ConversionesWeb2024": 0
+      },
+      "tipos_observados_por_columna": {
+        "ClienteID": [
+          "str"
+        ],
+        "Nombre": [
+          "str"
+        ],
+        "Segmento": [
+          "str"
+        ],
+        "Region": [
+          "str"
+        ],
+        "FechaRegistro": [
+          "str"
+        ],
+        "VisitasWeb2024": [
+          "int"
+        ],
+        "ConversionesWeb2024": [
+          "int"
+        ]
+      },
+      "estadisticas_numericas": {
+        "VisitasWeb2024": {
+          "count": 120.0,
+          "mean": 211.45,
+          "std": 119.922023,
+          "min": 7.0,
+          "25%": 114.5,
+          "50%": 233.0,
+          "75%": 304.25,
+          "max": 395.0
+        },
+        "ConversionesWeb2024": {
+          "count": 120.0,
+          "mean": 19.041667,
+          "std": 16.448236,
+          "min": 0.0,
+          "25%": 6.0,
+          "50%": 15.0,
+          "75%": 27.0,
+          "max": 65.0
+        }
+      },
+      "distribuciones_categoricas": {
+        "Region": {
+          "Región Occidental": 35,
+          "Región Central": 30,
+          "Región Oriental": 30,
+          "Región Paracentral": 25
+        },
+        "Segmento": {
+          "Pyme": 45,
+          "Consumidor": 42,
+          "Corporativo": 33
+        }
+      },
+      "atipicos_regla_iqr": {
+        "VisitasWeb2024": {
+          "limite_inferior": -170.125,
+          "limite_superior": 588.875,
+          "registros": 0
+        },
+        "ConversionesWeb2024": {
+          "limite_inferior": -25.5,
+          "limite_superior": 58.5,
+          "registros": 3
+        }
+      }
+    },
+    "Ventas": {
+      "filas_exploradas": 850,
+      "duplicados_fila_completa_exceso": 0,
+      "nulos_por_columna": {
+        "OrdenID": 0,
+        "Fecha": 0,
+        "ClienteID": 0,
+        "Categoria": 0,
+        "Producto": 0,
+        "Canal": 0,
+        "Cantidad": 0,
+        "PrecioUnitario": 0,
+        "Total": 0,
+        "Vendedor": 0,
+        "Region": 0
+      },
+      "tipos_observados_por_columna": {
+        "OrdenID": [
+          "str"
+        ],
+        "Fecha": [
+          "str"
+        ],
+        "ClienteID": [
+          "str"
+        ],
+        "Categoria": [
+          "str"
+        ],
+        "Producto": [
+          "str"
+        ],
+        "Canal": [
+          "str"
+        ],
+        "Cantidad": [
+          "int"
+        ],
+        "PrecioUnitario": [
+          "float"
+        ],
+        "Total": [
+          "float"
+        ],
+        "Vendedor": [
+          "str"
+        ],
+        "Region": [
+          "str"
+        ]
+      },
+      "estadisticas_numericas": {
+        "Cantidad": {
+          "count": 850.0,
+          "mean": 2.922353,
+          "std": 1.404551,
+          "min": 1.0,
+          "25%": 2.0,
+          "50%": 3.0,
+          "75%": 4.0,
+          "max": 5.0
+        },
+        "PrecioUnitario": {
+          "count": 850.0,
+          "mean": 282.530659,
+          "std": 206.920495,
+          "min": 33.44,
+          "25%": 91.3125,
+          "50%": 217.985,
+          "75%": 443.465,
+          "max": 701.03
+        },
+        "Total": {
+          "count": 850.0,
+          "mean": 829.545647,
+          "std": 788.141798,
+          "min": 33.99,
+          "25%": 216.9575,
+          "50%": 533.995,
+          "75%": 1208.19,
+          "max": 3505.15
+        }
+      },
+      "distribuciones_categoricas": {
+        "Canal": {
+          "Tienda física": 497,
+          "E-commerce": 353
+        },
+        "Categoria": {
+          "Cómputo": 228,
+          "Electrónica": 215,
+          "Hogar": 212,
+          "Línea Blanca": 195
+        },
+        "Producto": {
+          "Audífonos Bluetooth": 51,
+          "Silla ergonómica": 50,
+          "Router WiFi": 50,
+          "Disco externo 1TB": 48,
+          "Cocina 4 hornillas": 48,
+          "Colchón queen": 48,
+          "Impresora multifuncional": 48,
+          "Aire acondicionado": 48,
+          "Juego de sala": 46,
+          "Licuadora": 45,
+          "Tablet 10\"": 45,
+          "Laptop 15\"": 41,
+          "Smart TV 50\"": 41,
+          "Refrigeradora 14p3": 38,
+          "Set de cocina": 37,
+          "Consola de videojuegos": 37,
+          "Aspiradora": 36,
+          "Monitor 24\"": 32,
+          "Lavadora automática": 31,
+          "Microondas": 30
+        },
+        "Region": {
+          "Región Occidental": 226,
+          "Región Central": 219,
+          "Región Oriental": 209,
+          "Región Paracentral": 196
+        },
+        "Vendedor": {
+          "Equipo Zacatecoluca": 187,
+          "Equipo E-commerce": 185,
+          "Equipo San Salvador": 164,
+          "Equipo Santa Ana": 159,
+          "Equipo San Miguel": 155
+        }
+      },
+      "atipicos_regla_iqr": {
+        "Cantidad": {
+          "limite_inferior": -1.0,
+          "limite_superior": 7.0,
+          "registros": 0
+        },
+        "PrecioUnitario": {
+          "limite_inferior": -436.91625,
+          "limite_superior": 971.69375,
+          "registros": 0
+        },
+        "Total": {
+          "limite_inferior": -1269.89125,
+          "limite_superior": 2695.03875,
+          "registros": 30
+        }
+      }
+    },
+    "Finanzas_Mensual": {
+      "filas_exploradas": 15,
+      "duplicados_fila_completa_exceso": 1,
+      "nulos_por_columna": {
+        "Mes": 2,
+        "Ingresos": 3,
+        "CostoVentas": 3,
+        "GastosOperativos": 3,
+        "UtilidadNeta": 3,
+        "FlujoCaja": 3,
+        "InversionesRealizadas": 3,
+        "RetornoInversion": 3
+      },
+      "tipos_observados_por_columna": {
+        "Mes": [
+          "str"
+        ],
+        "Ingresos": [
+          "float"
+        ],
+        "CostoVentas": [
+          "float"
+        ],
+        "GastosOperativos": [
+          "float"
+        ],
+        "UtilidadNeta": [
+          "float"
+        ],
+        "FlujoCaja": [
+          "float"
+        ],
+        "InversionesRealizadas": [
+          "float"
+        ],
+        "RetornoInversion": [
+          "float"
+        ]
+      },
+      "estadisticas_numericas": {
+        "Ingresos": {
+          "count": 12.0,
+          "mean": 194289.5475,
+          "std": 25921.882829,
+          "min": 169484.8,
+          "25%": 178172.3325,
+          "50%": 185082.98,
+          "75%": 197060.555,
+          "max": 258969.71
+        },
+        "CostoVentas": {
+          "count": 12.0,
+          "mean": 113527.110833,
+          "std": 16020.264591,
+          "min": 97483.15,
+          "25%": 103213.53,
+          "50%": 109493.2,
+          "75%": 115849.14,
+          "max": 155230.4
+        },
+        "GastosOperativos": {
+          "count": 12.0,
+          "mean": 28490.236667,
+          "std": 5555.030786,
+          "min": 21346.46,
+          "25%": 25163.7525,
+          "50%": 27642.925,
+          "75%": 29777.955,
+          "max": 39756.11
+        },
+        "UtilidadNeta": {
+          "count": 12.0,
+          "mean": 52272.2,
+          "std": 6985.359229,
+          "min": 43203.83,
+          "25%": 46138.265,
+          "50%": 52312.22,
+          "75%": 56020.5825,
+          "max": 65903.2
+        },
+        "FlujoCaja": {
+          "count": 12.0,
+          "mean": 37576.473333,
+          "std": 5400.491615,
+          "min": 26346.22,
+          "25%": 34351.05,
+          "50%": 37984.59,
+          "75%": 41467.27,
+          "max": 45504.65
+        },
+        "InversionesRealizadas": {
+          "count": 12.0,
+          "mean": 48985.758333,
+          "std": 11846.01777,
+          "min": 32919.05,
+          "25%": 38768.6275,
+          "50%": 48157.42,
+          "75%": 57604.98,
+          "max": 67995.18
+        },
+        "RetornoInversion": {
+          "count": 12.0,
+          "mean": 1.107076,
+          "std": 0.216417,
+          "min": 0.76886,
+          "25%": 0.953154,
+          "50%": 1.036932,
+          "75%": 1.254783,
+          "max": 1.430385
+        }
+      },
+      "distribuciones_categoricas": {
+        "Mes": {
+          "Enero": 1,
+          "Febrero": 1,
+          "Marzo": 1,
+          "Abril": 1,
+          "Mayo": 1,
+          "Junio": 1,
+          "Julio": 1,
+          "Agosto": 1,
+          "Septiembre": 1,
+          "Octubre": 1,
+          "Noviembre": 1,
+          "Diciembre": 1,
+          "Nota: cifras en USD. Datos simulados con fines académicos para el Proyecto de Cátedra DMD 941.": 1
+        }
+      },
+      "atipicos_regla_iqr": {
+        "Ingresos": {
+          "limite_inferior": 149839.99875,
+          "limite_superior": 225392.88875,
+          "registros": 2
+        },
+        "CostoVentas": {
+          "limite_inferior": 84260.115,
+          "limite_superior": 134802.555,
+          "registros": 1
+        },
+        "GastosOperativos": {
+          "limite_inferior": 18242.44875,
+          "limite_superior": 36699.25875,
+          "registros": 2
+        },
+        "UtilidadNeta": {
+          "limite_inferior": 31314.78875,
+          "limite_superior": 70844.05875,
+          "registros": 0
+        },
+        "FlujoCaja": {
+          "limite_inferior": 23676.72,
+          "limite_superior": 52141.6,
+          "registros": 0
+        },
+        "InversionesRealizadas": {
+          "limite_inferior": 10514.09875,
+          "limite_superior": 85859.50875,
+          "registros": 0
+        },
+        "RetornoInversion": {
+          "limite_inferior": 0.500709,
+          "limite_superior": 1.707228,
+          "registros": 0
+        }
+      }
+    }
+  },
+  "finanzas_filas_de_negocio": {
+    "filas_exploradas": 12,
+    "duplicados_fila_completa_exceso": 0,
+    "nulos_por_columna": {
+      "Mes": 0,
+      "Ingresos": 0,
+      "CostoVentas": 0,
+      "GastosOperativos": 0,
+      "UtilidadNeta": 0,
+      "FlujoCaja": 0,
+      "InversionesRealizadas": 0,
+      "RetornoInversion": 0
+    },
+    "tipos_observados_por_columna": {
+      "Mes": [
+        "str"
+      ],
+      "Ingresos": [
+        "float"
+      ],
+      "CostoVentas": [
+        "float"
+      ],
+      "GastosOperativos": [
+        "float"
+      ],
+      "UtilidadNeta": [
+        "float"
+      ],
+      "FlujoCaja": [
+        "float"
+      ],
+      "InversionesRealizadas": [
+        "float"
+      ],
+      "RetornoInversion": [
+        "float"
+      ]
+    },
+    "estadisticas_numericas": {
+      "Ingresos": {
+        "count": 12.0,
+        "mean": 194289.5475,
+        "std": 25921.882829,
+        "min": 169484.8,
+        "25%": 178172.3325,
+        "50%": 185082.98,
+        "75%": 197060.555,
+        "max": 258969.71
+      },
+      "CostoVentas": {
+        "count": 12.0,
+        "mean": 113527.110833,
+        "std": 16020.264591,
+        "min": 97483.15,
+        "25%": 103213.53,
+        "50%": 109493.2,
+        "75%": 115849.14,
+        "max": 155230.4
+      },
+      "GastosOperativos": {
+        "count": 12.0,
+        "mean": 28490.236667,
+        "std": 5555.030786,
+        "min": 21346.46,
+        "25%": 25163.7525,
+        "50%": 27642.925,
+        "75%": 29777.955,
+        "max": 39756.11
+      },
+      "UtilidadNeta": {
+        "count": 12.0,
+        "mean": 52272.2,
+        "std": 6985.359229,
+        "min": 43203.83,
+        "25%": 46138.265,
+        "50%": 52312.22,
+        "75%": 56020.5825,
+        "max": 65903.2
+      },
+      "FlujoCaja": {
+        "count": 12.0,
+        "mean": 37576.473333,
+        "std": 5400.491615,
+        "min": 26346.22,
+        "25%": 34351.05,
+        "50%": 37984.59,
+        "75%": 41467.27,
+        "max": 45504.65
+      },
+      "InversionesRealizadas": {
+        "count": 12.0,
+        "mean": 48985.758333,
+        "std": 11846.01777,
+        "min": 32919.05,
+        "25%": 38768.6275,
+        "50%": 48157.42,
+        "75%": 57604.98,
+        "max": 67995.18
+      },
+      "RetornoInversion": {
+        "count": 12.0,
+        "mean": 1.107076,
+        "std": 0.216417,
+        "min": 0.76886,
+        "25%": 0.953154,
+        "50%": 1.036932,
+        "75%": 1.254783,
+        "max": 1.430385
+      }
+    },
+    "distribuciones_categoricas": {
+      "Mes": {
+        "Enero": 1,
+        "Febrero": 1,
+        "Marzo": 1,
+        "Abril": 1,
+        "Mayo": 1,
+        "Junio": 1,
+        "Julio": 1,
+        "Agosto": 1,
+        "Septiembre": 1,
+        "Octubre": 1,
+        "Noviembre": 1,
+        "Diciembre": 1
+      }
+    },
+    "atipicos_regla_iqr": {
+      "Ingresos": {
+        "limite_inferior": 149839.99875,
+        "limite_superior": 225392.88875,
+        "registros": 2
+      },
+      "CostoVentas": {
+        "limite_inferior": 84260.115,
+        "limite_superior": 134802.555,
+        "registros": 1
+      },
+      "GastosOperativos": {
+        "limite_inferior": 18242.44875,
+        "limite_superior": 36699.25875,
+        "registros": 2
+      },
+      "UtilidadNeta": {
+        "limite_inferior": 31314.78875,
+        "limite_superior": 70844.05875,
+        "registros": 0
+      },
+      "FlujoCaja": {
+        "limite_inferior": 23676.72,
+        "limite_superior": 52141.6,
+        "registros": 0
+      },
+      "InversionesRealizadas": {
+        "limite_inferior": 10514.09875,
+        "limite_superior": 85859.50875,
+        "registros": 0
+      },
+      "RetornoInversion": {
+        "limite_inferior": 0.500709,
+        "limite_superior": 1.707228,
+        "registros": 0
+      }
+    }
+  },
+  "exclusiones_esperadas": {
+    "filas_financieras_vacias": [
+      14,
+      15
+    ],
+    "filas_financieras_nota": [
+      16
+    ]
+  },
+  "comprobaciones_filas_que_fallan": {
+    "ordenid_duplicados_exceso": 0,
+    "clienteid_duplicados_exceso": 0,
+    "mes_duplicados_exceso": 0,
+    "mes_no_reconocido": 0,
+    "ventas_fecha_invalida_o_fuera_2024": 0,
+    "clientes_fecha_registro_invalida_o_posterior_2024": 0,
+    "ventas_total_no_concilia": 0,
+    "ventas_cantidad_fuera_1_a_5_o_fraccionaria": 0,
+    "ventas_precio_invalido": 0,
+    "ventas_cliente_inexistente": 0,
+    "clientes_actividad_web_invalida": 0,
+    "finanzas_utilidad_no_concilia": 0,
+    "finanzas_roi_no_concilia": 0
+  },
+  "diagnosticos_observados": {
+    "ventas_region_distinta_de_residencia": 638,
+    "ventas_equipo_ecommerce_en_tienda_fisica": 112,
+    "ventas_antes_de_fecha_registro": 3,
+    "ventas_con_ambos_motivos_de_alerta": 2,
+    "nombres_que_corresponden_a_varios_clienteid": 25,
+    "clientes_con_nombre_compartido": 56,
+    "nombres_repetidos_exceso": 31,
+    "fecha_primera_venta": "2024-01-01",
+    "fecha_ultima_venta": "2024-12-20",
+    "fecha_registro_cliente_mas_antigua": "2019-01-23",
+    "fecha_registro_cliente_mas_reciente": "2024-03-13",
+    "clientes_sin_ventas_observadas": 0,
+    "ventas_transaccionales_usd": 705113.8,
+    "ingresos_contables_usd": 2331474.57,
+    "brecha_entre_fuentes_usd": 1626360.77,
+    "proporcion_ventas_sobre_ingresos": 0.302433,
+    "delta_maximo_utilidad_usd": 0.0,
+    "delta_maximo_roi": 0.0
+  },
+  "comparacion_mensual_fuentes_usd": [
+    {
+      "mes_2024": 1,
+      "ventas_transaccionales": 64264.33,
+      "ingresos_contables": 197234.96
+    },
+    {
+      "mes_2024": 2,
+      "ventas_transaccionales": 53361.01,
+      "ingresos_contables": 175650.19
+    },
+    {
+      "mes_2024": 3,
+      "ventas_transaccionales": 63572.21,
+      "ingresos_contables": 183856.11
+    },
+    {
+      "mes_2024": 4,
+      "ventas_transaccionales": 66338.79,
+      "ingresos_contables": 182348.38
+    },
+    {
+      "mes_2024": 5,
+      "ventas_transaccionales": 51185.46,
+      "ingresos_contables": 197002.42
+    },
+    {
+      "mes_2024": 6,
+      "ventas_transaccionales": 69229.4,
+      "ingresos_contables": 186309.85
+    },
+    {
+      "mes_2024": 7,
+      "ventas_transaccionales": 59961.86,
+      "ingresos_contables": 178297.13
+    },
+    {
+      "mes_2024": 8,
+      "ventas_transaccionales": 54217.18,
+      "ingresos_contables": 169484.8
+    },
+    {
+      "mes_2024": 9,
+      "ventas_transaccionales": 49301.34,
+      "ingresos_contables": 193022.45
+    },
+    {
+      "mes_2024": 10,
+      "ventas_transaccionales": 73498.4,
+      "ingresos_contables": 177797.94
+    },
+    {
+      "mes_2024": 11,
+      "ventas_transaccionales": 69633.36,
+      "ingresos_contables": 258969.71
+    },
+    {
+      "mes_2024": 12,
+      "ventas_transaccionales": 30550.46,
+      "ingresos_contables": 231500.63
+    }
+  ],
+  "tolerancias": {
+    "moneda_usd": 0.02,
+    "roi_fraccion": 5e-05
+  },
+  "origen": {
+    "archivo": "datos_andina_retail_corp (2).xlsx",
+    "sha256": "7e9568e2704317a3ae3cdaaccfa0a6c8e7cdbac1d1ca922c02060578e5fa7a8a"
+  }
+}

@@ -1,0 +1,83 @@
+﻿Changed database context to 'DW_AndinaRetailCorp'.
+BaseDatos|Compatibilidad|Creada
+---------|--------------|------
+DW_AndinaRetailCorp|160|2026-11-25 19:43:55.537
+Esquema|Tabla|Tipo
+-------|-----|----
+dbo|etl_Bitacora|Control
+dbo|etl_Errores|Control
+dbo|DimCanal|Dimensión
+dbo|DimCliente|Dimensión
+dbo|DimProducto|Dimensión
+dbo|DimRegion|Dimensión
+dbo|DimTiempo|Dimensión
+dbo|DimVendedor|Dimensión
+dbo|FactActividadWeb|Hecho
+dbo|FactFinanzasMensual|Hecho
+dbo|FactVentas|Hecho
+dbo|stg_Clientes|Staging
+dbo|stg_Finanzas|Staging
+dbo|stg_Ventas|Staging
+TablaOrigen|Clave|TablaReferenciada|Activa|Verificada
+-----------|-----|-----------------|------|----------
+DimCliente|RegionResidenciaKey|DimRegion|1|1
+etl_Errores|CargaID|etl_Bitacora|1|1
+FactActividadWeb|ClienteKey|DimCliente|1|1
+FactActividadWeb|RegionKey|DimRegion|1|1
+FactActividadWeb|TiempoKey|DimTiempo|1|1
+FactFinanzasMensual|TiempoKey|DimTiempo|1|1
+FactVentas|CanalKey|DimCanal|1|1
+FactVentas|ClienteKey|DimCliente|1|1
+FactVentas|ProductoKey|DimProducto|1|1
+FactVentas|RegionKey|DimRegion|1|1
+FactVentas|TiempoKey|DimTiempo|1|1
+FactVentas|VendedorKey|DimVendedor|1|1
+Tabla|Esperado|Actual|Diferencia
+-----|--------|------|----------
+DimTiempo|366|366|0
+DimCliente (actual)|120|120|0
+DimProducto|20|20|0
+DimCanal|2|2|0
+DimVendedor|5|5|0
+DimRegion|4|4|0
+FactVentas|850|850|0
+FactFinanzasMensual|12|12|0
+FactActividadWeb|120|120|0
+Hoja|Staging|Hechos
+----|-------|------
+Ventas|850|850
+Clientes|120|120
+Finanzas_Mensual|15|12
+Concepto|Staging|Hechos
+--------|-------|------
+Ventas transaccionales|705113.80|705113.80
+Ingresos contables|2331474.57|2331474.57
+Utilidad neta|627266.40|627266.40
+Prueba|Incidencias
+------|-----------
+Ventas con claves huérfanas|0
+Finanzas con clave huérfana|0
+Actividad web con claves huérfanas|0
+Residencias con clave huérfana|0
+Órdenes duplicadas|0
+Meses contables duplicados|0
+Clientes anuales duplicados|0
+Reglas de importes o cantidades incumplidas|0
+Reglas de utilidad o ROI incumplidas|0
+Conversiones ajenas al rango permitido|0
+DBCC execution completed. If DBCC printed error messages, contact your system administrator.
+CargaID|Origen|InicioUTC|FinUTC|DuracionMs|Estado|Extraidos|Cargados|Rechazados|Excluidos|Alertas
+-------|------|---------|------|----------|------|---------|--------|----------|---------|-------
+7|SSIS 2022|2026-11-26 01:59:58.912|2026-11-26 02:00:00.632|1720|OK_CON_ALERTAS|985|982|0|3|113
+6|SSIS 2022|2026-11-26 01:59:42.698|2026-11-26 01:59:44.259|1561|OK_CON_ALERTAS|985|982|0|3|113
+5|SSIS 2022|2026-11-26 01:52:35.217|2026-11-26 01:52:44.699|9482|OK_CON_ALERTAS|985|982|0|3|113
+4|Python/Excel|2026-11-26 01:49:59.782|2026-11-26 01:50:01.657|1875|OK_CON_ALERTAS|985|982|0|3|113
+3|Python/Excel|2026-11-26 01:49:55.992|2026-11-26 01:49:57.981|1989|OK_CON_ALERTAS|985|982|0|3|113
+2|Excel (verificación de integración)|2026-11-26 01:49:28.694|2026-11-26 01:49:29.591|897|OK_CON_ALERTAS|985|982|0|3|113
+1|Excel (verificación de integración)|2026-11-26 01:46:41.548|2026-11-26 01:46:42.078|530|OK_CON_ALERTAS|985|979|3|3|110
+Hoja|Severidad|Motivo|Filas
+----|---------|------|-----
+Ventas|ALERTA|Fecha de venta anterior a FechaRegistro. Se conserva por tratarse de fechas válidas.|3
+Ventas|ALERTA|Venta física asignada al equipo E-commerce. Se conserva.|112
+Finanzas_Mensual|EXCLUSION|Fila vacía|2
+Finanzas_Mensual|EXCLUSION|Nota descriptiva|1

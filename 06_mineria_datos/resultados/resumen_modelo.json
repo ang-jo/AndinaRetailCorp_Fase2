@@ -1,0 +1,38 @@
+{
+  "origen_sql": "dbo.vw_MineriaClientes",
+  "clientes": 120,
+  "variables": [
+    "MontoTotalComprado",
+    "NumeroOrdenes",
+    "TicketPromedio",
+    "VisitasWeb",
+    "TasaConversionWeb"
+  ],
+  "semilla": 42,
+  "inicializaciones_por_k": 30,
+  "k_codo": 4,
+  "k_elegido": 5,
+  "metodo_seleccion": "Mayor Silhouette entre candidatos con cada grupo ≥5 % de clientes (mínimo dos).",
+  "silhouette": 0.21967223664656507,
+  "inercia_final": 283.61518677242833,
+  "varianza_pca": [
+    0.3921664929470089,
+    0.24006949882306813
+  ],
+  "versiones": {
+    "python": "3.13.17",
+    "numpy": "2.3.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "reproducibilidad": {
+    "mismo_resultado_misma_semilla": true,
+    "ari_semillas_alternativas": {
+      "7": 0.7805200264216657,
+      "19": 0.5712923590754423,
+      "77": 0.7627175546239412
+    },
+    "ari_sin_monto": 0.3178448065023,
+    "correlacion_monto_ordenes": 0.7139130251770907
+  }
+}

@@ -1,0 +1,9 @@
+WITH
+  MEMBER [Measures].[Meta margen neto] AS KPIGoal('Margen neto'), FORMAT_STRING = '0.00%'
+  MEMBER [Measures].[Estado margen neto] AS KPIStatus('Margen neto')
+  MEMBER [Measures].[Meta ROI] AS KPIGoal('ROI'), FORMAT_STRING = '0.00%'
+  MEMBER [Measures].[Estado ROI] AS KPIStatus('ROI')
+SELECT { [Measures].[Margen neto], [Measures].[Meta margen neto], [Measures].[Estado margen neto],
+         [Measures].[ROI], [Measures].[Meta ROI], [Measures].[Estado ROI] } ON COLUMNS,
+  Descendants([Tiempo].[Calendario].[Anio].&[2024], [Tiempo].[Calendario].[Mes]) ON ROWS
+FROM [Andina Retail]

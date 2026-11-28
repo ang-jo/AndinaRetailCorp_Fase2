@@ -1,0 +1,74 @@
+{
+  "conteos": {
+    "DimTiempo": {
+      "cargados": 366,
+      "referencia_carga_inicial_fase_1": 366,
+      "diferencia": 0
+    },
+    "DimCliente": {
+      "cargados": 120,
+      "referencia_carga_inicial_fase_1": 120,
+      "diferencia": 0
+    },
+    "DimProducto": {
+      "cargados": 20,
+      "referencia_carga_inicial_fase_1": 20,
+      "diferencia": 0
+    },
+    "DimCanal": {
+      "cargados": 2,
+      "referencia_carga_inicial_fase_1": 2,
+      "diferencia": 0
+    },
+    "DimVendedor": {
+      "cargados": 5,
+      "referencia_carga_inicial_fase_1": 5,
+      "diferencia": 0
+    },
+    "DimRegion": {
+      "cargados": 4,
+      "referencia_carga_inicial_fase_1": 4,
+      "diferencia": 0
+    },
+    "FactVentas": {
+      "cargados": 850,
+      "referencia_carga_inicial_fase_1": 850,
+      "diferencia": 0
+    },
+    "FactFinanzasMensual": {
+      "cargados": 12,
+      "referencia_carga_inicial_fase_1": 12,
+      "diferencia": 0
+    },
+    "FactActividadWeb": {
+      "cargados": 120,
+      "referencia_carga_inicial_fase_1": 120,
+      "diferencia": 0
+    }
+  },
+  "llaves_foraneas_huerfanas": {
+    "FactVentas.TiempoKey → DimTiempo.TiempoKey": 0,
+    "FactVentas.ClienteKey → DimCliente.ClienteKey": 0,
+    "FactVentas.ProductoKey → DimProducto.ProductoKey": 0,
+    "FactVentas.CanalKey → DimCanal.CanalKey": 0,
+    "FactVentas.VendedorKey → DimVendedor.VendedorKey": 0,
+    "FactVentas.RegionKey → DimRegion.RegionKey": 0,
+    "FactFinanzasMensual.TiempoKey → DimTiempo.TiempoKey": 0,
+    "FactActividadWeb.ClienteKey → DimCliente.ClienteKey": 0,
+    "FactActividadWeb.TiempoKey → DimTiempo.TiempoKey": 0,
+    "FactActividadWeb.RegionKey → DimRegion.RegionKey": 0
+  },
+  "diferencia_ventas_vs_excel_usd": 0.0,
+  "diferencia_ingresos_vs_excel_usd": 0.0,
+  "ventas_marcadas_flag_calidad": 113,
+  "versiones_cliente_historicas": 0,
+  "carga": {
+    "CargaID": 3,
+    "Estado": "OK_CON_ALERTAS",
+    "Extraidos": 985,
+    "Cargados": 982,
+    "Rechazados": 0,
+    "Excluidos": 3,
+    "Alertas": 113
+  }
+}

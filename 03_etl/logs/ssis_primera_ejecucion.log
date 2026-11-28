@@ -1,0 +1,19 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 16.0.1000.6 for 64-bit
+Copyright (C) 2022 Microsoft. All rights reserved.
+
+Started:  7:52:05 PM
+Error: 2026-11-25 19:52:05.62
+   Code: 0xC0000033
+   Source: Andina_Excel_a_DW 
+   Description: Integration Services evaluation period has expired.
+End Error
+Error: 2026-11-25 19:52:05.63
+   Code: 0xC0000033
+   Source: Andina_Excel_a_DW 
+   Description: Integration Services evaluation period has expired.
+End Error
+Could not execute package because of error 0xC0000033.
+Started:  7:52:05 PM
+Finished: 7:52:05 PM
+Elapsed:  0.359 seconds

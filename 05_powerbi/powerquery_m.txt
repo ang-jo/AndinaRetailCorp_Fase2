@@ -1,0 +1,123 @@
+// ServidorSQL
+".\SQLEXPRESS" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+// CarpetaMineria
+"C:\Uni DMD\AndinaRetailCorp_Fase2\06_mineria_datos\resultados" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+// DimMes
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="DimTiempo"]}[Data],
+    Meses = Table.SelectRows(Datos, each [Dia] = 1),
+    Clave = Table.RenameColumns(Meses, {{"TiempoKey", "MesKey"}, {"Fecha", "InicioMes"}}),
+    Indice = Table.AddColumn(Clave, "MesIndice", each [Anio]*12+[Mes], Int64.Type),
+    MesVisual = Table.AddColumn(Indice, "MesVisual", each Text.Proper(Text.Start([NombreMes], 3)), type text),
+    Trimestre = Table.AddColumn(MesVisual, "TrimestreVisual", each "T" & Text.From([Trimestre]), type text)
+in
+    Trimestre
+
+// DimTiempo
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="DimTiempo"]}[Data],
+    ConMes = Table.AddColumn(Datos, "MesKey", each [Anio]*10000+[Mes]*100+1, Int64.Type)
+in
+    ConMes
+
+// DimCliente
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="DimCliente"]}[Data],
+    ConEtiqueta = Table.AddColumn(Datos, "ClienteEtiqueta", each [Nombre] & " · " & [ClienteID], type text)
+in
+    ConEtiqueta
+
+// DimProducto
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="DimProducto"]}[Data]
+in
+    Datos
+
+// DimCanal
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="DimCanal"]}[Data]
+in
+    Datos
+
+// DimVendedor
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="DimVendedor"]}[Data]
+in
+    Datos
+
+// DimRegionVenta
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="DimRegion"]}[Data]
+in
+    Datos
+
+// DimRegionResidencia
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="DimRegion"]}[Data]
+in
+    Datos
+
+// FactVentas
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="FactVentas"]}[Data]
+in
+    Datos
+
+// FactFinanzasMensual
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="FactFinanzasMensual"]}[Data]
+in
+    Datos
+
+// FactActividadWeb
+let
+    Origen = Sql.Database(ServidorSQL, "DW_AndinaRetailCorp"),
+    Datos = Origen{[Schema="dbo", Item="FactActividadWeb"]}[Data]
+in
+    Datos
+
+// AsignacionCluster
+let
+    Origen = Csv.Document(File.Contents(CarpetaMineria & "\asignacion_clientes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+    Tipos = Table.TransformColumnTypes(Encabezados, {{"ClienteID", type text}, {"Cluster", Int64.Type}, {"NombreCluster", type text}}, "en-US")
+in
+    Tipos
+
+// PerfilCluster
+let
+    Origen = Csv.Document(File.Contents(CarpetaMineria & "\perfil_clusters.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+    Tipos = Table.TransformColumnTypes(Encabezados, {{"Cluster", Int64.Type}, {"NombreCluster", type text}, {"Clientes", Int64.Type}, {"MontoTotalComprado", type number}, {"NumeroOrdenes", type number}, {"TicketPromedio", type number}, {"VisitasWeb", type number}, {"TasaConversionWeb", type number}, {"Recomendacion", type text}}, "en-US")
+in
+    Tipos
+
+// Indicadores
+#table(type table [Aux = text], {{"Andina"}})
+
+// Metas academicas
+#table(type table [KPI = text, Meta = text, Orden = Int64.Type], {
+    {"Margen bruto", "≥ 42 %", 1},
+    {"Margen neto", "≥ 27 %", 2},
+    {"ROI", "≥ 110 %", 3},
+    {"Flujo de caja", "$37,500 por mes", 4},
+    {"Gastos / ingresos", "≤ 15 %", 5},
+    {"Crecimiento de ingresos", "≥ 5 % mensual", 6},
+    {"Conversión web", "≥ 10 %", 7},
+    {"Ventas por cliente", "≥ $6,000", 8},
+    {"Ticket promedio", "≥ $850", 9},
+    {"Crecimiento de ventas", "≥ 5 % mensual", 10},
+    {"Participación por canal", "40 % a 60 %", 11},
+    {"Ventas por segmento y categoría", "≥ 5 % mensual", 12}})

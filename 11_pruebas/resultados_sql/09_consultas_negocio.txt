@@ -1,0 +1,73 @@
+﻿Changed database context to 'DW_AndinaRetailCorp'.
+Periodo|IngresosContablesUSD|UtilidadNeta|VentasMuestraUSD
+-------|--------------------|------------|----------------
+2024-01-01|197234.96|57909.42|64264.33
+2024-02-01|175650.19|49989.85|53361.01
+2024-03-01|183856.11|43203.83|63572.21
+2024-04-01|182348.38|45255.02|66338.79
+2024-05-01|197002.42|46432.68|51185.46
+2024-06-01|186309.85|55390.97|69229.40
+2024-07-01|178297.13|52493.01|59961.86
+2024-08-01|169484.80|44344.04|54217.18
+2024-09-01|193022.45|53299.34|49301.34
+2024-10-01|177797.94|52131.43|73498.40
+2024-11-01|258969.71|65903.20|69633.36
+2024-12-01|231500.63|60913.61|30550.46
+
+(12 rows affected)
+Nivel|Grupo|VentasMuestraUSD
+-----|-----|----------------
+Canal|Tienda física|394875.58
+Canal|E-commerce|310238.22
+Categoría|Línea Blanca|236368.28
+Categoría|Electrónica|203799.10
+Categoría|Hogar|178959.71
+Categoría|Cómputo|85986.71
+Producto|Juego de sala|87081.11
+Producto|Laptop 15"|77567.53
+Producto|Aire acondicionado|73961.47
+Producto|Refrigeradora 14p3|67430.66
+Producto|Colchón queen|63709.58
+Producto|Smart TV 50"|53736.24
+Producto|Cocina 4 hornillas|43088.73
+Producto|Lavadora automática|42240.34
+Producto|Consola de videojuegos|34994.70
+Producto|Silla ergonómica|33130.24
+Producto|Tablet 10"|32176.45
+Producto|Impresora multifuncional|19788.19
+Producto|Monitor 24"|14462.78
+Producto|Aspiradora|12087.76
+Producto|Disco externo 1TB|11110.99
+Producto|Set de cocina|10372.15
+Producto|Microondas|9647.08
+Producto|Router WiFi|7494.51
+Producto|Licuadora|5709.11
+Producto|Audífonos Bluetooth|5324.18
+Región de venta|Región Occidental|192157.50
+Región de venta|Región Central|189937.72
+Región de venta|Región Oriental|162024.06
+Región de venta|Región Paracentral|160994.52
+Segmento|Pyme|278173.84
+Segmento|Consumidor|236738.89
+Segmento|Corporativo|190201.07
+Vendedor|Equipo Zacatecoluca|171884.95
+Vendedor|Equipo San Salvador|156201.88
+Vendedor|Equipo E-commerce|136226.09
+Vendedor|Equipo Santa Ana|133586.88
+Vendedor|Equipo San Miguel|107214.00
+
+(38 rows affected)
+ClienteID|Segmento|MontoTotalComprado|NumeroOrdenes|TicketPromedio
+---------|--------|------------------|-------------|--------------
+CLI-0053|Pyme|16897.11|12|1408.092500
+CLI-0092|Consumidor|13631.43|11|1239.220909
+CLI-0094|Consumidor|12657.42|13|973.647692
+CLI-0077|Corporativo|12186.60|15|812.440000
+CLI-0051|Pyme|12052.59|8|1506.573750
+CLI-0079|Pyme|11684.21|8|1460.526250
+CLI-0117|Consumidor|11584.87|9|1287.207777
+CLI-0015|Pyme|11581.44|11|1052.858181
+CLI-0021|Pyme|11149.49|8|1393.686250
+CLI-0068|Corporativo|10802.66|8|1350.332500
+
+(10 rows affected)

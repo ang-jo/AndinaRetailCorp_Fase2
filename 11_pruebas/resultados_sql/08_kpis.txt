@@ -1,0 +1,288 @@
+﻿Changed database context to 'DW_AndinaRetailCorp'.
+IngresosUSD|UtilidadUSD|01 Margen bruto %|02 Margen neto %|03 ROI %|04 Flujo de caja USD|05 Gastos operativos %
+-----------|-----------|-----------------|----------------|--------|--------------------|----------------------
+2331474.57|627266.40|41.5681|26.9043|106.7090|450917.68|14.6638
+Periodo|IngresosUSD|IngresosMesAnteriorUSD|06 Crecimiento ingresos %
+-------|-----------|----------------------|-------------------------
+2024-01-01|197234.96|NULL|NULL
+2024-02-01|175650.19|197234.96|-10.9437
+2024-03-01|183856.11|175650.19|4.6717
+2024-04-01|182348.38|183856.11|-.8201
+2024-05-01|197002.42|182348.38|8.0363
+2024-06-01|186309.85|197002.42|-5.4276
+2024-07-01|178297.13|186309.85|-4.3007
+2024-08-01|169484.80|178297.13|-4.9425
+2024-09-01|193022.45|169484.80|13.8878
+2024-10-01|177797.94|193022.45|-7.8874
+2024-11-01|258969.71|177797.94|45.6539
+2024-12-01|231500.63|258969.71|-10.6071
+Visitas|Conversiones|07 Conversión web %|Compradores|Ordenes|VentasUSD|08 Ventas por cliente USD|09 Ticket promedio USD
+-------|------------|-------------------|-----------|-------|---------|-------------------------|----------------------
+25374|2285|9.0053|120|850|705113.80|5875.95|829.55
+Tipo|Periodo|Canal|RegionVenta|VentasUSD|VentasPeriodoAnteriorUSD|10 Crecimiento ventas %
+----|-------|-----|-----------|---------|------------------------|-----------------------
+Mes|2024-01-01|Todos|Todas|64264.33|NULL|NULL
+Mes|2024-01-01|Todos|Región Central|7220.02|NULL|NULL
+Mes|2024-01-01|Todos|Región Occidental|18421.25|NULL|NULL
+Mes|2024-01-01|Todos|Región Oriental|25707.94|NULL|NULL
+Mes|2024-01-01|Todos|Región Paracentral|12915.12|NULL|NULL
+Mes|2024-01-01|E-commerce|Todas|25912.30|NULL|NULL
+Mes|2024-01-01|E-commerce|Región Central|1381.22|NULL|NULL
+Mes|2024-01-01|E-commerce|Región Occidental|6278.98|NULL|NULL
+Mes|2024-01-01|E-commerce|Región Oriental|13105.91|NULL|NULL
+Mes|2024-01-01|E-commerce|Región Paracentral|5146.19|NULL|NULL
+Mes|2024-01-01|Tienda física|Todas|38352.03|NULL|NULL
+Mes|2024-01-01|Tienda física|Región Central|5838.80|NULL|NULL
+Mes|2024-01-01|Tienda física|Región Occidental|12142.27|NULL|NULL
+Mes|2024-01-01|Tienda física|Región Oriental|12602.03|NULL|NULL
+Mes|2024-01-01|Tienda física|Región Paracentral|7768.93|NULL|NULL
+Mes|2024-02-01|Todos|Todas|53361.01|64264.33|-16.9664
+Mes|2024-02-01|Todos|Región Central|15331.80|7220.02|112.3512
+Mes|2024-02-01|Todos|Región Occidental|14358.05|18421.25|-22.0571
+Mes|2024-02-01|Todos|Región Oriental|9658.31|25707.94|-62.4306
+Mes|2024-02-01|Todos|Región Paracentral|14012.85|12915.12|8.4996
+Mes|2024-02-01|E-commerce|Todas|27997.88|25912.30|8.0486
+Mes|2024-02-01|E-commerce|Región Central|7207.64|1381.22|421.8314
+Mes|2024-02-01|E-commerce|Región Occidental|6687.36|6278.98|6.5039
+Mes|2024-02-01|E-commerce|Región Oriental|5283.00|13105.91|-59.6899
+Mes|2024-02-01|E-commerce|Región Paracentral|8819.88|5146.19|71.3866
+Mes|2024-02-01|Tienda física|Todas|25363.13|38352.03|-33.8676
+Mes|2024-02-01|Tienda física|Región Central|8124.16|5838.80|39.1409
+Mes|2024-02-01|Tienda física|Región Occidental|7670.69|12142.27|-36.8266
+Mes|2024-02-01|Tienda física|Región Oriental|4375.31|12602.03|-65.2809
+Mes|2024-02-01|Tienda física|Región Paracentral|5192.97|7768.93|-33.1572
+Mes|2024-03-01|Todos|Todas|63572.21|53361.01|19.1361
+Mes|2024-03-01|Todos|Región Central|15318.66|15331.80|-.0857
+Mes|2024-03-01|Todos|Región Occidental|16393.56|14358.05|14.1768
+Mes|2024-03-01|Todos|Región Oriental|5203.54|9658.31|-46.1237
+Mes|2024-03-01|Todos|Región Paracentral|26656.45|14012.85|90.2286
+Mes|2024-03-01|E-commerce|Todas|31157.81|27997.88|11.2863
+Mes|2024-03-01|E-commerce|Región Central|8056.46|7207.64|11.7767
+Mes|2024-03-01|E-commerce|Región Occidental|11672.49|6687.36|74.5456
+Mes|2024-03-01|E-commerce|Región Oriental|736.55|5283.00|-86.0581
+Mes|2024-03-01|E-commerce|Región Paracentral|10692.31|8819.88|21.2297
+Mes|2024-03-01|Tienda física|Todas|32414.40|25363.13|27.8013
+Mes|2024-03-01|Tienda física|Región Central|7262.20|8124.16|-10.6098
+Mes|2024-03-01|Tienda física|Región Occidental|4721.07|7670.69|-38.4531
+Mes|2024-03-01|Tienda física|Región Oriental|4466.99|4375.31|2.0954
+Mes|2024-03-01|Tienda física|Región Paracentral|15964.14|5192.97|207.4183
+Mes|2024-04-01|Todos|Todas|66338.79|63572.21|4.3519
+Mes|2024-04-01|Todos|Región Central|23198.84|15318.66|51.4417
+Mes|2024-04-01|Todos|Región Occidental|17499.13|16393.56|6.7439
+Mes|2024-04-01|Todos|Región Oriental|16836.91|5203.54|223.5665
+Mes|2024-04-01|Todos|Región Paracentral|8803.91|26656.45|-66.9727
+Mes|2024-04-01|E-commerce|Todas|23274.63|31157.81|-25.3008
+Mes|2024-04-01|E-commerce|Región Central|10959.32|8056.46|36.0315
+Mes|2024-04-01|E-commerce|Región Occidental|6046.15|11672.49|-48.2017
+Mes|2024-04-01|E-commerce|Región Oriental|1148.40|736.55|55.9161
+Mes|2024-04-01|E-commerce|Región Paracentral|5120.76|10692.31|-52.1080
+Mes|2024-04-01|Tienda física|Todas|43064.16|32414.40|32.8550
+Mes|2024-04-01|Tienda física|Región Central|12239.52|7262.20|68.5374
+Mes|2024-04-01|Tienda física|Región Occidental|11452.98|4721.07|142.5929
+Mes|2024-04-01|Tienda física|Región Oriental|15688.51|4466.99|251.2099
+Mes|2024-04-01|Tienda física|Región Paracentral|3683.15|15964.14|-76.9286
+Mes|2024-05-01|Todos|Todas|51185.46|66338.79|-22.8423
+Mes|2024-05-01|Todos|Región Central|18268.55|23198.84|-21.2523
+Mes|2024-05-01|Todos|Región Occidental|13976.19|17499.13|-20.1321
+Mes|2024-05-01|Todos|Región Oriental|7010.12|16836.91|-58.3646
+Mes|2024-05-01|Todos|Región Paracentral|11930.60|8803.91|35.5148
+Mes|2024-05-01|E-commerce|Todas|18271.34|23274.63|-21.4968
+Mes|2024-05-01|E-commerce|Región Central|6409.86|10959.32|-41.5122
+Mes|2024-05-01|E-commerce|Región Occidental|6182.09|6046.15|2.2484
+Mes|2024-05-01|E-commerce|Región Oriental|1017.37|1148.40|-11.4098
+Mes|2024-05-01|E-commerce|Región Paracentral|4662.02|5120.76|-8.9584
+Mes|2024-05-01|Tienda física|Todas|32914.12|43064.16|-23.5696
+Mes|2024-05-01|Tienda física|Región Central|11858.69|12239.52|-3.1115
+Mes|2024-05-01|Tienda física|Región Occidental|7794.10|11452.98|-31.9470
+Mes|2024-05-01|Tienda física|Región Oriental|5992.75|15688.51|-61.8017
+Mes|2024-05-01|Tienda física|Región Paracentral|7268.58|3683.15|97.3468
+Mes|2024-06-01|Todos|Todas|69229.40|51185.46|35.2521
+Mes|2024-06-01|Todos|Región Central|10552.11|18268.55|-42.2389
+Mes|2024-06-01|Todos|Región Occidental|24077.19|13976.19|72.2729
+Mes|2024-06-01|Todos|Región Oriental|18712.90|7010.12|166.9412
+Mes|2024-06-01|Todos|Región Paracentral|15887.20|11930.60|33.1635
+Mes|2024-06-01|E-commerce|Todas|30762.87|18271.34|68.3668
+Mes|2024-06-01|E-commerce|Región Central|4588.70|6409.86|-28.4119
+Mes|2024-06-01|E-commerce|Región Occidental|14512.02|6182.09|134.7429
+Mes|2024-06-01|E-commerce|Región Oriental|8794.57|1017.37|764.4416
+Mes|2024-06-01|E-commerce|Región Paracentral|2867.58|4662.02|-38.4906
+Mes|2024-06-01|Tienda física|Todas|38466.53|32914.12|16.8694
+Mes|2024-06-01|Tienda física|Región Central|5963.41|11858.69|-49.7127
+Mes|2024-06-01|Tienda física|Región Occidental|9565.17|7794.10|22.7232
+Mes|2024-06-01|Tienda física|Región Oriental|9918.33|5992.75|65.5055
+Mes|2024-06-01|Tienda física|Región Paracentral|13019.62|7268.58|79.1219
+Mes|2024-07-01|Todos|Todas|59961.86|69229.40|-13.3867
+Mes|2024-07-01|Todos|Región Central|15208.69|10552.11|44.1294
+Mes|2024-07-01|Todos|Región Occidental|14041.75|24077.19|-41.6803
+Mes|2024-07-01|Todos|Región Oriental|21222.66|18712.90|13.4119
+Mes|2024-07-01|Todos|Región Paracentral|9488.76|15887.20|-40.2742
+Mes|2024-07-01|E-commerce|Todas|31397.03|30762.87|2.0614
+Mes|2024-07-01|E-commerce|Región Central|7879.19|4588.70|71.7085
+Mes|2024-07-01|E-commerce|Región Occidental|8540.86|14512.02|-41.1463
+Mes|2024-07-01|E-commerce|Región Oriental|6575.36|8794.57|-25.2339
+Mes|2024-07-01|E-commerce|Región Paracentral|8401.62|2867.58|192.9864
+Mes|2024-07-01|Tienda física|Todas|28564.83|38466.53|-25.7411
+Mes|2024-07-01|Tienda física|Región Central|7329.50|5963.41|22.9079
+Mes|2024-07-01|Tienda física|Región Occidental|5500.89|9565.17|-42.4904
+Mes|2024-07-01|Tienda física|Región Oriental|14647.30|9918.33|47.6791
+Mes|2024-07-01|Tienda física|Región Paracentral|1087.14|13019.62|-91.6500
+Mes|2024-08-01|Todos|Todas|54217.18|59961.86|-9.5806
+Mes|2024-08-01|Todos|Región Central|13625.11|15208.69|-10.4123
+Mes|2024-08-01|Todos|Región Occidental|18661.38|14041.75|32.8992
+Mes|2024-08-01|Todos|Región Oriental|9944.55|21222.66|-53.1418
+Mes|2024-08-01|Todos|Región Paracentral|11986.14|9488.76|26.3194
+Mes|2024-08-01|E-commerce|Todas|25220.87|31397.03|-19.6712
+Mes|2024-08-01|E-commerce|Región Central|4515.93|7879.19|-42.6854
+Mes|2024-08-01|E-commerce|Región Occidental|9991.23|8540.86|16.9815
+Mes|2024-08-01|E-commerce|Región Oriental|6705.64|6575.36|1.9813
+Mes|2024-08-01|E-commerce|Región Paracentral|4008.07|8401.62|-52.2941
+Mes|2024-08-01|Tienda física|Todas|28996.31|28564.83|1.5105
+Mes|2024-08-01|Tienda física|Región Central|9109.18|7329.50|24.2811
+Mes|2024-08-01|Tienda física|Región Occidental|8670.15|5500.89|57.6136
+Mes|2024-08-01|Tienda física|Región Oriental|3238.91|14647.30|-77.8873
+Mes|2024-08-01|Tienda física|Región Paracentral|7978.07|1087.14|633.8586
+Mes|2024-09-01|Todos|Todas|49301.34|54217.18|-9.0669
+Mes|2024-09-01|Todos|Región Central|18049.28|13625.11|32.4707
+Mes|2024-09-01|Todos|Región Occidental|12398.49|18661.38|-33.5607
+Mes|2024-09-01|Todos|Región Oriental|8567.10|9944.55|-13.8513
+Mes|2024-09-01|Todos|Región Paracentral|10286.47|11986.14|-14.1803
+Mes|2024-09-01|E-commerce|Todas|24775.42|25220.87|-1.7662
+Mes|2024-09-01|E-commerce|Región Central|14881.17|4515.93|229.5261
+Mes|2024-09-01|E-commerce|Región Occidental|5193.06|9991.23|-48.0238
+Mes|2024-09-01|E-commerce|Región Oriental|961.52|6705.64|-85.6610
+Mes|2024-09-01|E-commerce|Región Paracentral|3739.67|4008.07|-6.6965
+Mes|2024-09-01|Tienda física|Todas|24525.92|28996.31|-15.4171
+Mes|2024-09-01|Tienda física|Región Central|3168.11|9109.18|-65.2207
+Mes|2024-09-01|Tienda física|Región Occidental|7205.43|8670.15|-16.8938
+Mes|2024-09-01|Tienda física|Región Oriental|7605.58|3238.91|134.8191
+Mes|2024-09-01|Tienda física|Región Paracentral|6546.80|7978.07|-17.9401
+Mes|2024-10-01|Todos|Todas|73498.40|49301.34|49.0799
+Mes|2024-10-01|Todos|Región Central|24340.13|18049.28|34.8537
+Mes|2024-10-01|Todos|Región Occidental|20973.78|12398.49|69.1640
+Mes|2024-10-01|Todos|Región Oriental|14090.77|8567.10|64.4754
+Mes|2024-10-01|Todos|Región Paracentral|14093.72|10286.47|37.0122
+Mes|2024-10-01|E-commerce|Todas|29213.48|24775.42|17.9132
+Mes|2024-10-01|E-commerce|Región Central|12685.36|14881.17|-14.7556
+Mes|2024-10-01|E-commerce|Región Occidental|3389.83|5193.06|-34.7238
+Mes|2024-10-01|E-commerce|Región Oriental|7047.25|961.52|632.9281
+Mes|2024-10-01|E-commerce|Región Paracentral|6091.04|3739.67|62.8764
+Mes|2024-10-01|Tienda física|Todas|44284.92|24525.92|80.5637
+Mes|2024-10-01|Tienda física|Región Central|11654.77|3168.11|267.8777
+Mes|2024-10-01|Tienda física|Región Occidental|17583.95|7205.43|144.0375
+Mes|2024-10-01|Tienda física|Región Oriental|7043.52|7605.58|-7.3901
+Mes|2024-10-01|Tienda física|Región Paracentral|8002.68|6546.80|22.2380
+Mes|2024-11-01|Todos|Todas|69633.36|73498.40|-5.2587
+Mes|2024-11-01|Todos|Región Central|21518.54|24340.13|-11.5923
+Mes|2024-11-01|Todos|Región Occidental|13511.51|20973.78|-35.5790
+Mes|2024-11-01|Todos|Región Oriental|18945.06|14090.77|34.4501
+Mes|2024-11-01|Todos|Región Paracentral|15658.25|14093.72|11.1009
+Mes|2024-11-01|E-commerce|Todas|28880.65|29213.48|-1.1393
+Mes|2024-11-01|E-commerce|Región Central|10428.95|12685.36|-17.7875
+Mes|2024-11-01|E-commerce|Región Occidental|5817.21|3389.83|71.6077
+Mes|2024-11-01|E-commerce|Región Oriental|9384.59|7047.25|33.1667
+Mes|2024-11-01|E-commerce|Región Paracentral|3249.90|6091.04|-46.6446
+Mes|2024-11-01|Tienda física|Todas|40752.71|44284.92|-7.9761
+Mes|2024-11-01|Tienda física|Región Central|11089.59|11654.77|-4.8493
+Mes|2024-11-01|Tienda física|Región Occidental|7694.30|17583.95|-56.2425
+Mes|2024-11-01|Tienda física|Región Oriental|9560.47|7043.52|35.7343
+Mes|2024-11-01|Tienda física|Región Paracentral|12408.35|8002.68|55.0524
+Mes|2024-12-01|Todos|Todas|30550.46|69633.36|-56.1267
+Mes|2024-12-01|Todos|Región Central|7305.99|21518.54|-66.0479
+Mes|2024-12-01|Todos|Región Occidental|7845.22|13511.51|-41.9368
+Mes|2024-12-01|Todos|Región Oriental|6124.20|18945.06|-67.6739
+Mes|2024-12-01|Todos|Región Paracentral|9275.05|15658.25|-40.7657
+Mes|2024-12-01|E-commerce|Todas|13373.94|28880.65|-53.6924
+Mes|2024-12-01|E-commerce|Región Central|2417.28|10428.95|-76.8214
+Mes|2024-12-01|E-commerce|Región Occidental|3992.22|5817.21|-31.3723
+Mes|2024-12-01|E-commerce|Región Oriental|2675.31|9384.59|-71.4925
+Mes|2024-12-01|E-commerce|Región Paracentral|4289.13|3249.90|31.9773
+Mes|2024-12-01|Tienda física|Todas|17176.52|40752.71|-57.8518
+Mes|2024-12-01|Tienda física|Región Central|4888.71|11089.59|-55.9162
+Mes|2024-12-01|Tienda física|Región Occidental|3853.00|7694.30|-49.9240
+Mes|2024-12-01|Tienda física|Región Oriental|3448.89|9560.47|-63.9255
+Mes|2024-12-01|Tienda física|Región Paracentral|4985.92|12408.35|-59.8180
+Trimestre|2024-01-01|Todos|Todas|181197.55|NULL|NULL
+Trimestre|2024-01-01|Todos|Región Central|37870.48|NULL|NULL
+Trimestre|2024-01-01|Todos|Región Occidental|49172.86|NULL|NULL
+Trimestre|2024-01-01|Todos|Región Oriental|40569.79|NULL|NULL
+Trimestre|2024-01-01|Todos|Región Paracentral|53584.42|NULL|NULL
+Trimestre|2024-01-01|E-commerce|Todas|85067.99|NULL|NULL
+Trimestre|2024-01-01|E-commerce|Región Central|16645.32|NULL|NULL
+Trimestre|2024-01-01|E-commerce|Región Occidental|24638.83|NULL|NULL
+Trimestre|2024-01-01|E-commerce|Región Oriental|19125.46|NULL|NULL
+Trimestre|2024-01-01|E-commerce|Región Paracentral|24658.38|NULL|NULL
+Trimestre|2024-01-01|Tienda física|Todas|96129.56|NULL|NULL
+Trimestre|2024-01-01|Tienda física|Región Central|21225.16|NULL|NULL
+Trimestre|2024-01-01|Tienda física|Región Occidental|24534.03|NULL|NULL
+Trimestre|2024-01-01|Tienda física|Región Oriental|21444.33|NULL|NULL
+Trimestre|2024-01-01|Tienda física|Región Paracentral|28926.04|NULL|NULL
+Trimestre|2024-04-01|Todos|Todas|186753.65|181197.55|3.0663
+Trimestre|2024-04-01|Todos|Región Central|52019.50|37870.48|37.3616
+Trimestre|2024-04-01|Todos|Región Occidental|55552.51|49172.86|12.9739
+Trimestre|2024-04-01|Todos|Región Oriental|42559.93|40569.79|4.9055
+Trimestre|2024-04-01|Todos|Región Paracentral|36621.71|53584.42|-31.6560
+Trimestre|2024-04-01|E-commerce|Todas|72308.84|85067.99|-14.9988
+Trimestre|2024-04-01|E-commerce|Región Central|21957.88|16645.32|31.9162
+Trimestre|2024-04-01|E-commerce|Región Occidental|26740.26|24638.83|8.5289
+Trimestre|2024-04-01|E-commerce|Región Oriental|10960.34|19125.46|-42.6924
+Trimestre|2024-04-01|E-commerce|Región Paracentral|12650.36|24658.38|-48.6975
+Trimestre|2024-04-01|Tienda física|Todas|114444.81|96129.56|19.0527
+Trimestre|2024-04-01|Tienda física|Región Central|30061.62|21225.16|41.6320
+Trimestre|2024-04-01|Tienda física|Región Occidental|28812.25|24534.03|17.4379
+Trimestre|2024-04-01|Tienda física|Región Oriental|31599.59|21444.33|47.3564
+Trimestre|2024-04-01|Tienda física|Región Paracentral|23971.35|28926.04|-17.1288
+Trimestre|2024-07-01|Todos|Todas|163480.38|186753.65|-12.4620
+Trimestre|2024-07-01|Todos|Región Central|46883.08|52019.50|-9.8740
+Trimestre|2024-07-01|Todos|Región Occidental|45101.62|55552.51|-18.8126
+Trimestre|2024-07-01|Todos|Región Oriental|39734.31|42559.93|-6.6392
+Trimestre|2024-07-01|Todos|Región Paracentral|31761.37|36621.71|-13.2717
+Trimestre|2024-07-01|E-commerce|Todas|81393.32|72308.84|12.5634
+Trimestre|2024-07-01|E-commerce|Región Central|27276.29|21957.88|24.2210
+Trimestre|2024-07-01|E-commerce|Región Occidental|23725.15|26740.26|-11.2755
+Trimestre|2024-07-01|E-commerce|Región Oriental|14242.52|10960.34|29.9460
+Trimestre|2024-07-01|E-commerce|Región Paracentral|16149.36|12650.36|27.6593
+Trimestre|2024-07-01|Tienda física|Todas|82087.06|114444.81|-28.2737
+Trimestre|2024-07-01|Tienda física|Región Central|19606.79|30061.62|-34.7780
+Trimestre|2024-07-01|Tienda física|Región Occidental|21376.47|28812.25|-25.8077
+Trimestre|2024-07-01|Tienda física|Región Oriental|25491.79|31599.59|-19.3287
+Trimestre|2024-07-01|Tienda física|Región Paracentral|15612.01|23971.35|-34.8722
+Trimestre|2024-10-01|Todos|Todas|173682.22|163480.38|6.2404
+Trimestre|2024-10-01|Todos|Región Central|53164.66|46883.08|13.3984
+Trimestre|2024-10-01|Todos|Región Occidental|42330.51|45101.62|-6.1441
+Trimestre|2024-10-01|Todos|Región Oriental|39160.03|39734.31|-1.4453
+Trimestre|2024-10-01|Todos|Región Paracentral|39027.02|31761.37|22.8757
+Trimestre|2024-10-01|E-commerce|Todas|71468.07|81393.32|-12.1942
+Trimestre|2024-10-01|E-commerce|Región Central|25531.59|27276.29|-6.3964
+Trimestre|2024-10-01|E-commerce|Región Occidental|13199.26|23725.15|-44.3660
+Trimestre|2024-10-01|E-commerce|Región Oriental|19107.15|14242.52|34.1557
+Trimestre|2024-10-01|E-commerce|Región Paracentral|13630.07|16149.36|-15.5999
+Trimestre|2024-10-01|Tienda física|Todas|102214.15|82087.06|24.5192
+Trimestre|2024-10-01|Tienda física|Región Central|27633.07|19606.79|40.9362
+Trimestre|2024-10-01|Tienda física|Región Occidental|29131.25|21376.47|36.2772
+Trimestre|2024-10-01|Tienda física|Región Oriental|20052.88|25491.79|-21.3359
+Trimestre|2024-10-01|Tienda física|Región Paracentral|25396.95|15612.01|62.6757
+Canal|VentasUSD|11 Participación canal %
+-----|---------|------------------------
+Tienda física|394875.58|56.0017
+E-commerce|310238.22|43.9983
+Segmento|Categoria|Nivel|12 Ventas USD
+--------|---------|-----|-------------
+Todos|Línea Blanca|Categoría|236368.28
+Todos|Electrónica|Categoría|203799.10
+Todos|Hogar|Categoría|178959.71
+Todos|Cómputo|Categoría|85986.71
+Pyme|Línea Blanca|Cruce|95335.51
+Consumidor|Línea Blanca|Cruce|85600.77
+Pyme|Hogar|Cruce|83193.91
+Pyme|Electrónica|Cruce|68794.74
+Corporativo|Electrónica|Cruce|67534.82
+Consumidor|Electrónica|Cruce|67469.54
+Corporativo|Línea Blanca|Cruce|55432.00
+Consumidor|Hogar|Cruce|50870.27
+Corporativo|Hogar|Cruce|44895.53
+Consumidor|Cómputo|Cruce|32798.31
+Pyme|Cómputo|Cruce|30849.68
+Corporativo|Cómputo|Cruce|22338.72
+Pyme|Todas|Segmento|278173.84
+Consumidor|Todas|Segmento|236738.89
+Corporativo|Todas|Segmento|190201.07

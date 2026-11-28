@@ -1,0 +1,6 @@
+Variable,NulosOrigen,ImputacionesMediana,AtipicosIQR,Minimo,Mediana,Maximo
+MontoTotalComprado,0,0,1,401.02,5584.155,16897.11
+NumeroOrdenes,0,0,1,2,7,15
+TicketPromedio,0,0,6,200.51,804.848214,2120.71
+VisitasWeb,0,0,0,7,233,395
+TasaConversionWeb,0,0,0,0,0.0785361842,0.1777003484

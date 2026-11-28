@@ -1,0 +1,127 @@
+Ingresos contables = SUM(FactFinanzasMensual[Ingresos])
+
+Costo de ventas = SUM(FactFinanzasMensual[CostoVentas])
+
+Gastos operativos = SUM(FactFinanzasMensual[GastosOperativos])
+
+Utilidad neta = SUM(FactFinanzasMensual[UtilidadNeta])
+
+Flujo de caja = SUM(FactFinanzasMensual[FlujoCaja])
+
+Inversiones realizadas = SUM(FactFinanzasMensual[InversionesRealizadas])
+
+Margen bruto = DIVIDE([Ingresos contables] - [Costo de ventas], [Ingresos contables])
+
+Margen neto = DIVIDE([Utilidad neta], [Ingresos contables])
+
+ROI = DIVIDE([Utilidad neta], [Inversiones realizadas])
+
+Índice de gastos operativos = DIVIDE([Gastos operativos], [Ingresos contables])
+
+Ventas transaccionales = SUM(FactVentas[Total])
+
+Órdenes = DISTINCTCOUNT(FactVentas[OrdenID])
+
+Clientes con compra = CALCULATE(DISTINCTCOUNT(DimCliente[ClienteID]), CROSSFILTER(FactVentas[ClienteKey], DimCliente[ClienteKey], BOTH))
+
+Clientes registrados = DISTINCTCOUNT(DimCliente[ClienteID])
+
+Ventas por cliente = DIVIDE([Ventas transaccionales], [Clientes con compra])
+
+Ticket promedio = DIVIDE([Ventas transaccionales], [Órdenes])
+
+Participación por canal = DIVIDE([Ventas transaccionales], CALCULATE([Ventas transaccionales], REMOVEFILTERS(DimCanal)))
+
+Ventas por segmento y categoría = [Ventas transaccionales]
+
+Visitas web anuales = SUM(FactActividadWeb[VisitasWeb])
+
+Conversiones web anuales = SUM(FactActividadWeb[ConversionesWeb])
+
+Conversión web = DIVIDE([Conversiones web anuales], [Visitas web anuales])
+
+Crecimiento mensual de ingresos = VAR Mes = SELECTEDVALUE(DimMes[MesIndice])
+VAR Anterior = CALCULATE([Ingresos contables], FILTER(ALL(DimMes), DimMes[MesIndice] = Mes - 1))
+RETURN IF(NOT ISBLANK(Mes) && NOT ISBLANK(Anterior), DIVIDE([Ingresos contables] - Anterior, Anterior))
+
+Crecimiento mensual de ventas = VAR Mes = SELECTEDVALUE(DimMes[MesIndice])
+VAR Anterior = CALCULATE([Ventas transaccionales], FILTER(ALL(DimMes), DimMes[MesIndice] = Mes - 1))
+RETURN IF(NOT ISBLANK(Mes) && NOT ISBLANK(Anterior), DIVIDE([Ventas transaccionales] - Anterior, Anterior))
+
+Crecimiento trimestral de ventas = VAR Ultimo = MAX(DimMes[MesIndice])
+VAR Anterior = CALCULATE([Ventas transaccionales], FILTER(ALL(DimMes), DimMes[MesIndice] >= Ultimo - 5 && DimMes[MesIndice] <= Ultimo - 3))
+RETURN IF(COUNTROWS(VALUES(DimMes[MesIndice])) = 3 && HASONEVALUE(DimMes[TrimestreVisual]) && NOT ISBLANK(Anterior), DIVIDE([Ventas transaccionales] - Anterior, Anterior))
+
+Ventas E-commerce = CALCULATE([Participación por canal], DimCanal[NombreCanal] = "E-commerce")
+
+Ventas tienda física = CALCULATE([Participación por canal], DimCanal[NombreCanal] = "Tienda física")
+
+Perfil compra media = SELECTEDVALUE(PerfilCluster[MontoTotalComprado])
+
+Perfil órdenes medias = SELECTEDVALUE(PerfilCluster[NumeroOrdenes])
+
+Perfil ticket medio = SELECTEDVALUE(PerfilCluster[TicketPromedio])
+
+Perfil visitas medias = SELECTEDVALUE(PerfilCluster[VisitasWeb])
+
+Perfil conversión media = SELECTEDVALUE(PerfilCluster[TasaConversionWeb])
+
+KPI valor = SWITCH(SELECTEDVALUE('Metas academicas'[KPI]),
+    "Margen bruto", [Margen bruto],
+    "Margen neto", [Margen neto],
+    "ROI", [ROI],
+    "Flujo de caja", [Flujo de caja],
+    "Gastos / ingresos", [Índice de gastos operativos],
+    "Crecimiento de ingresos", [Crecimiento mensual de ingresos],
+    "Conversión web", [Conversión web],
+    "Ventas por cliente", [Ventas por cliente],
+    "Ticket promedio", [Ticket promedio],
+    "Crecimiento de ventas", [Crecimiento mensual de ventas],
+    "Participación por canal", MIN([Ventas E-commerce], [Ventas tienda física]),
+    "Ventas por segmento y categoría", IF(HASONEVALUE(DimCliente[Segmento]) && HASONEVALUE(DimProducto[Categoria]), [Crecimiento mensual de ventas])
+)
+
+Meta valor = SWITCH(SELECTEDVALUE('Metas academicas'[KPI]),
+    "Margen bruto", 0.42,
+    "Margen neto", 0.27,
+    "ROI", 1.10,
+    "Flujo de caja", 37500 * COUNTROWS(VALUES(DimMes[MesKey])),
+    "Gastos / ingresos", 0.15,
+    "Crecimiento de ingresos", 0.05,
+    "Conversión web", 0.10,
+    "Ventas por cliente", 6000,
+    "Ticket promedio", 850,
+    "Crecimiento de ventas", 0.05,
+    "Participación por canal", 0.40,
+    "Ventas por segmento y categoría", 0.05
+)
+
+Tolerancia meta = SWITCH(SELECTEDVALUE('Metas academicas'[KPI]),
+    "Margen bruto", 0.05,
+    "Margen neto", 0.05,
+    "ROI", 0.05,
+    "Flujo de caja", [Meta valor] * 0.05,
+    "Gastos / ingresos", 0.05,
+    "Crecimiento de ingresos", 0.05,
+    "Conversión web", 0.05,
+    "Ventas por cliente", 300,
+    "Ticket promedio", 42.5,
+    "Crecimiento de ventas", 0.05,
+    "Participación por canal", 0.05,
+    "Ventas por segmento y categoría", 0.05
+)
+
+Resultado KPI = VAR Valor = [KPI valor]
+VAR IndicadorActual = SELECTEDVALUE('Metas academicas'[KPI])
+RETURN IF(ISBLANK(Valor), "—", SWITCH(TRUE(),
+  IndicadorActual = "Participación por canal", FORMAT([Ventas E-commerce], "0.0%") & " · " & FORMAT([Ventas tienda física], "0.0%"),
+  IndicadorActual IN {"Flujo de caja", "Ventas por cliente", "Ticket promedio"}, FORMAT(Valor, "$#,##0.00"),
+  FORMAT(Valor, "0.0%")))
+
+Cumplimiento = VAR Valor = [KPI valor]
+VAR Meta = [Meta valor]
+VAR Tol = [Tolerancia meta]
+VAR Brecha = IF(SELECTEDVALUE('Metas academicas'[KPI]) = "Gastos / ingresos", Meta - Valor, Valor - Meta)
+RETURN IF(ISBLANK(Valor), "Sin evaluación", SWITCH(TRUE(), Brecha >= 0, "Cumple", Brecha > -Tol, "Cerca", "Fuera"))
+
+Color cumplimiento = SWITCH([Cumplimiento], "Cumple", "#057451", "Cerca", "#9A5600", "Fuera", "#9C3847", "#617782")

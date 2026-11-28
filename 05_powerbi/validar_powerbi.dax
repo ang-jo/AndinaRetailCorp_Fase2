@@ -1,0 +1,51 @@
+// Vista de consultas DAX en Power BI Desktop. Ejecutar tras Actualizar.
+EVALUATE
+ROW (
+    "Ingresos USD", [Ingresos contables],
+    "Utilidad USD", [Utilidad neta],
+    "Ventas USD", [Ventas transaccionales],
+    "Margen bruto", [Margen bruto],
+    "Margen neto", [Margen neto],
+    "ROI", [ROI],
+    "Flujo USD", [Flujo de caja],
+    "Gastos / ingresos", [Índice de gastos operativos],
+    "Órdenes", [Órdenes],
+    "Clientes compradores", [Clientes con compra],
+    "Visitas web", [Visitas web anuales],
+    "Conversiones web", [Conversiones web anuales],
+    "Conversión", [Conversión web],
+    "Ventas por cliente USD", [Ventas por cliente],
+    "Ticket USD", [Ticket promedio]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimMes[InicioMes],
+    "Ingresos USD", [Ingresos contables],
+    "Crecimiento ingresos", [Crecimiento mensual de ingresos],
+    "Ventas USD", [Ventas transaccionales],
+    "Crecimiento ventas", [Crecimiento mensual de ventas]
+)
+ORDER BY DimMes[InicioMes]
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimCanal[NombreCanal],
+    "Ventas USD", [Ventas transaccionales],
+    "Participación", [Participación por canal]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimCliente[Segmento],
+    DimProducto[Categoria],
+    "Ventas USD", [Ventas por segmento y categoría]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    PerfilCluster[NombreCluster],
+    "Clientes", [Clientes registrados],
+    "Visitas", [Visitas web anuales],
+    "Ventas USD", [Ventas transaccionales]
+)

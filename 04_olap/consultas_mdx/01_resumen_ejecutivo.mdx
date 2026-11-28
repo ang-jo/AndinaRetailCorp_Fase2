@@ -1,0 +1,19 @@
+SELECT {
+  [Measures].[Ventas],
+  [Measures].[Ordenes],
+  [Measures].[Clientes compradores],
+  [Measures].[Ingresos],
+  [Measures].[Utilidad neta],
+  [Measures].[Margen bruto],
+  [Measures].[Margen neto],
+  [Measures].[ROI],
+  [Measures].[Flujo de caja],
+  [Measures].[Indice de gastos],
+  [Measures].[Visitas web],
+  [Measures].[Conversiones web],
+  [Measures].[Conversion web],
+  [Measures].[Ventas por cliente],
+  [Measures].[Ticket promedio]
+} ON COLUMNS
+FROM [Andina Retail]
+WHERE ([Tiempo].[Calendario].[Anio].&[2024])

@@ -1,0 +1,236 @@
+{
+  "01_excel": {"titulo": "Archivo Excel y fuentes"},
+  "02_sql_server": {"titulo": "SQL Server y SSMS"},
+  "03_etl_ssis": {"titulo": "Paquete SSIS y ejecución"},
+  "04_validaciones": {"titulo": "Calidad e integridad"},
+  "05_kpis": {"titulo": "Consultas de indicadores"},
+  "06_olap_ssas": {"titulo": "SSAS y consultas MDX"},
+  "07_powerbi": {"titulo": "Modelo y reportes en Power BI"},
+  "08_kmeans": {"titulo": "Segmentación K-means"},
+  "09_pruebas_finales": {"titulo": "Pruebas finales"},
+  "01_excel/001_excel_contexto.png": {
+    "titulo": "Hoja Contexto del libro original",
+    "tecnica": "Microsoft Excel abre el archivo fuente en solo lectura y muestra la descripción de Andina Retail Corp y las cuatro hojas.",
+    "interpretacion": "La hoja Contexto aporta el diccionario y el alcance descriptivo."
+  },
+  "01_excel/002_excel_ventas.png": {
+    "titulo": "Órdenes y atributos de la hoja Ventas",
+    "tecnica": "Excel muestra OrdenID, la fecha, ClienteID, producto, canal, cantidad, precio, total, vendedor y región de venta.",
+    "interpretacion": "El identificador y las dimensiones sustentan una fila de hecho por orden."
+  },
+  "01_excel/003_excel_clientes.png": {
+    "titulo": "Maestro de clientes y actividad web",
+    "tecnica": "La hoja Clientes presenta ClienteID, segmento, región de residencia, fecha de registro y métricas web de 2024.",
+    "interpretacion": "ClienteID resuelve la identidad de negocio y la actividad web permanece anual."
+  },
+  "01_excel/004_excel_finanzas_mensual.png": {
+    "titulo": "Períodos contables del archivo financiero",
+    "tecnica": "La hoja Finanzas_Mensual muestra los doce períodos con sus importes, retorno y la nota de origen.",
+    "interpretacion": "El mes identifica la fila contable y la nota se excluye durante la carga."
+  },
+  "02_sql_server/001_creacion_base_datos.jpg": {
+    "titulo": "Base de datos desplegada en SQL Server 2022",
+    "tecnica": "SSMS consulta la instancia, el nivel de compatibilidad y los metadatos de DW_AndinaRetailCorp.",
+    "interpretacion": "La base operativa está en SQL Server 2022 con nivel 160."
+  },
+  "02_sql_server/002_tablas_y_relaciones.jpg": {
+    "titulo": "Objetos y relaciones del Datawarehouse",
+    "tecnica": "SSMS lista las tablas de negocio, staging y control y las restricciones de clave foránea declaradas.",
+    "interpretacion": "Las referencias documentan la constelación y la trazabilidad de las incidencias de carga."
+  },
+  "04_validaciones/003_conteo_y_conciliacion.jpg": {
+    "titulo": "Conteo de tablas y conciliación de importes",
+    "tecnica": "SSMS ejecuta consultas de conteo y SUM de los valores conservados en hechos.",
+    "interpretacion": "El número de filas coincide con la referencia de Fase 1 y los importes coinciden con las hojas de origen."
+  },
+  "04_validaciones/004_integridad_y_bitacora.jpg": {
+    "titulo": "Integridad referencial y trazabilidad de carga",
+    "tecnica": "SSMS muestra los resultados de las validaciones referenciales y el estado de las ejecuciones en etl_Bitacora.",
+    "interpretacion": "Las relaciones dimensionales mantienen la integridad y las recargas se pueden rastrear por CargaID."
+  },
+  "05_kpis/005_kpi_financieros.jpg": {
+    "titulo": "KPIs financieros calculados en SQL Server",
+    "tecnica": "SSMS ejecuta la consulta de resultados anuales, márgenes, ROI, flujo de caja y crecimiento de ingresos por mes.",
+    "interpretacion": "La contabilidad conserva su fuente y el crecimiento de enero se presenta sin base."
+  },
+  "05_kpis/006_kpi_comerciales.jpg": {
+    "titulo": "Conversión, ventas por cliente, ticket y crecimiento",
+    "tecnica": "Las consultas agregan visitas y conversiones anuales y distinguen compradores y órdenes en FactVentas.",
+    "interpretacion": "El ticket conciliado es USD 829,55 y la conversión aproxima 9,01 %."
+  },
+  "05_kpis/007_kpi_canal_segmento_categoria.jpg": {
+    "titulo": "Participación de canal y cruces comerciales",
+    "tecnica": "SSMS devuelve participaciones por canal y grupos de ventas por segmento y categoría.",
+    "interpretacion": "Tienda física concentra 56,00 % y Pyme lidera el total por segmento."
+  },
+  "03_etl_ssis/010_registros_y_bitacora_ssis.jpg": {
+    "titulo": "Carga SSIS y bitácora de SQL Server",
+    "tecnica": "SSMS muestra el CargaID 7 con los conteos de staging, de hechos y las alertas que se solapan.",
+    "interpretacion": "De 985 filas extraídas se cargaron 982 hechos y se excluyeron tres líneas financieras. Se conservaron 113 órdenes marcadas."
+  },
+  "03_etl_ssis/011_inspeccion_control_flow.png": {
+    "titulo": "Precedencia y tareas del paquete SSIS compatible",
+    "tecnica": "PowerShell lee del archivo DTSX la secuencia de tres Data Flow y tres Execute SQL Task con sus restricciones de precedencia.",
+    "interpretacion": "La extracción se inicia después de preparar staging. La validación, carga y conciliación corren después de los flujos de origen."
+  },
+  "03_etl_ssis/012_inspeccion_data_flow_ventas.png": {
+    "titulo": "Flujo de Ventas y búsqueda de ClienteID",
+    "tecnica": "El DTSX completo declara Excel Source, conversión Unicode, Derived Column, Lookup y OLE DB Destination, con rutas para coincidencias y revisión.",
+    "interpretacion": "El diseño conserva las filas para que SQL valide la identidad y asigne la versión dimensional por fecha."
+  },
+  "03_etl_ssis/013_inspeccion_data_flow_finanzas.png": {
+    "titulo": "Rutas del flujo financiero y Conditional Split",
+    "tecnica": "La inspección del paquete completo muestra la expresión de Conditional Split y los destinos de filas contables y exclusiones trazables.",
+    "interpretacion": "La separación prevista identifica meses, blancos y notas. El registro de exclusiones permanece disponible para control."
+  },
+  "03_etl_ssis/014_inspeccion_origenes_y_destinos.png": {
+    "titulo": "Orígenes Excel y destinos OLE DB del paquete",
+    "tecnica": "El script lee los administradores de conexión configurados y las tres asignaciones de hoja a staging en el DTSX compatible.",
+    "interpretacion": "Las hojas Clientes, Ventas y Finanzas_Mensual tienen destinos operativos definidos en DW_AndinaRetailCorp."
+  },
+  "03_etl_ssis/015_bitacora_dtexec.png": {
+    "titulo": "Ejecución de SSIS y diagnósticos de las variantes",
+    "tecnica": "El extracto de las bitácoras nativas de DTExec muestra las filas escritas y DTSER_SUCCESS para la variante compatible, junto con los mensajes de licencia y edición.",
+    "interpretacion": "DTExec 17 movió 120 clientes, 850 ventas y 15 filas financieras a staging. La prueba de la variante completa tiene un requisito de edición."
+  },
+  "06_olap_ssas/090_catalogo_ssms.png": {
+    "titulo": "Catálogo de Analysis Services en SSMS",
+    "tecnica": "El Explorador de objetos de SSMS muestra el catálogo activo OLAP_AndinaRetailCorp y su estructura.",
+    "interpretacion": "La instancia multidimensional expone el cubo y sus objetos para administración y consulta."
+  },
+  "06_olap_ssas/091_mdx_ssms.png": {
+    "titulo": "Consulta MDX ejecutada en SSMS",
+    "tecnica": "La ventana de consulta MDX ejecuta el drill-down de ventas de 2024 y muestra la cuadrícula con sus meses.",
+    "interpretacion": "Los resultados nativos corroboran las ventas mensuales leídas mediante ADOMD.NET."
+  },
+  "06_olap_ssas/001_origen_datos_dsv.png": {
+    "titulo": "Origen y vista de datos de Analysis Services",
+    "tecnica": "La consola de Windows PowerShell consulta mediante AMO el origen activo, el modo de suplantación y las nueve tablas de la vista.",
+    "interpretacion": "El cubo usa el DW SQL Server y las vistas que exponen las claves de período."
+  },
+  "06_olap_ssas/002_diseno_cubo.png": {
+    "titulo": "Diseño desplegado del cubo Andina Retail",
+    "tecnica": "AMO devuelve almacenamiento MOLAP, medida predeterminada, estado, siete roles de dimensión y las metas definidas.",
+    "interpretacion": "La dimensión Región ofrece dos roles y cada meta se asocia al grupo que sustenta su medida."
+  },
+  "06_olap_ssas/003_dimensiones_jerarquias.png": {
+    "titulo": "Dimensiones y jerarquías del catálogo OLAP",
+    "tecnica": "La consulta de metadatos lista los atributos y las rutas de navegación de Tiempo, Cliente y Producto.",
+    "interpretacion": "Las tres rutas habilitan el paso de agregados a fechas, clientes o productos según el grupo de medidas."
+  },
+  "06_olap_ssas/004_grupos_medidas.png": {
+    "titulo": "Grupos, medidas y granos del cubo",
+    "tecnica": "La salida de AMO extrae grupos, particiones, tipos de agregación y atributos de granularidad.",
+    "interpretacion": "Ventas se consulta por día, Finanzas por mes y Actividad Web por año, con roles compatibles."
+  },
+  "06_olap_ssas/005_procesamiento_molap.png": {
+    "titulo": "Procesamiento de cubo y particiones",
+    "tecnica": "Analysis Services devuelve Processed para el catálogo, el cubo, los tres grupos y las particiones MOLAP.",
+    "interpretacion": "Las estructuras están procesadas y disponibles para que ADOMD.NET ejecute las consultas."
+  },
+  "06_olap_ssas/006_ejecucion_mdx_ventas.png": {
+    "titulo": "Drill-down MDX de ventas mensuales",
+    "tecnica": "ADOMD.NET ejecuta Descendants de año a mes y devuelve ventas, órdenes y crecimiento mensual.",
+    "interpretacion": "Enero carece de comparación. Octubre registra el máximo de ventas y de crecimiento intermensual."
+  },
+  "06_olap_ssas/007_mdx_rentabilidad.png": {
+    "titulo": "Consulta MDX de rentabilidad financiera",
+    "tecnica": "La consulta lee ingresos, utilidad, márgenes, ROI y crecimiento por mes desde Finanzas.",
+    "interpretacion": "Noviembre lidera en ingresos y octubre presenta el mayor ROI."
+  },
+  "06_olap_ssas/008_validacion_granos_mdx.png": {
+    "titulo": "Validación MDX de tres granularidades",
+    "tecnica": "Una consulta combina un año, un mes y un día y solicita ventas, ingresos y visitas web.",
+    "interpretacion": "Enero devuelve ventas e ingresos sin visitas. El 1 de enero devuelve únicamente ventas."
+  },
+  "07_powerbi/001_importacion_desde_sql.png": {
+    "titulo": "Importación de tablas SQL Server en Power Query",
+    "tecnica": "El Editor de Power Query muestra la consulta de finanzas, la vista previa y pasos de conexión y navegación.",
+    "interpretacion": "El modelo importa registros mensuales directamente del Datawarehouse."
+  },
+  "07_powerbi/002_modelo_relaciones.png": {
+    "titulo": "Relaciones activas del modelo semántico",
+    "tecnica": "La vista de modelo presenta los hechos, dimensiones, roles de región, calendario y tablas de segmentación.",
+    "interpretacion": "Las cardinalidades y la dirección del filtro mantienen aislados los granos comerciales, financieros y web."
+  },
+  "07_powerbi/003_medidas_dax.png": {
+    "titulo": "Medidas DAX ejecutadas en Power BI",
+    "tecnica": "La vista de consultas DAX ejecuta expresiones de KPIs sobre el modelo importado y muestra los resultados.",
+    "interpretacion": "Los valores calculados se pueden contrastar con Excel, T-SQL y MDX."
+  },
+  "07_powerbi/004_resumen_ejecutivo.png": {
+    "titulo": "Tablero de resumen ejecutivo",
+    "tecnica": "La página reúne tarjetas, tendencias de importes y evaluación de metas mediante formato condicional.",
+    "interpretacion": "El total anual de ingresos contables y las ventas de muestra se leen como magnitudes independientes."
+  },
+  "07_powerbi/005_analisis_financiero.png": {
+    "titulo": "Tablero de análisis financiero",
+    "tecnica": "La página relaciona ingresos, costos, gastos, utilidad, liquidez y los indicadores del estado mensual.",
+    "interpretacion": "El usuario puede distinguir el máximo de ingresos de noviembre y los meses con mayor rentabilidad."
+  },
+  "07_powerbi/006_analisis_comercial.png": {
+    "titulo": "Tablero comercial con cobertura anual",
+    "tecnica": "La página presenta ventas por región, producto y canal, con segmentadores y KPIs de la muestra.",
+    "interpretacion": "La vista inicial concilia el total comercial y muestra liderazgo de tienda física en participación."
+  },
+  "07_powerbi/007_clientes_segmentacion.png": {
+    "titulo": "Tablero de clientes y segmentación",
+    "tecnica": "La página integra visitas, conversiones, clientes de alto valor y perfiles K-means por ClienteID.",
+    "interpretacion": "El análisis distingue el segmento comercial del grupo conductual y mantiene la actividad web anual."
+  },
+  "07_powerbi/008_filtro_ecommerce.png": {
+    "titulo": "Filtro interactivo del canal E-commerce",
+    "tecnica": "El segmentador Canal aplica la selección E-commerce a las visualizaciones compatibles del tablero comercial.",
+    "interpretacion": "Las ventas se recalculan a USD 310.238,22 para el subconjunto seleccionado."
+  },
+  "09_pruebas_finales/008_prueba_reproducibilidad_kmeans.png": {
+    "titulo": "Prueba de reproducibilidad del modelo serializado",
+    "tecnica": "El script de prueba carga los artefactos persistidos y contrasta las asignaciones y los perfiles de entrenamiento.",
+    "interpretacion": "Las asignaciones únicas y las salidas almacenadas son reproducibles con la configuración registrada."
+  },
+  "09_pruebas_finales/001_conciliacion_integrada.png": {
+    "titulo": "Conciliación final de SQL Server, OLAP, DAX y K-means",
+    "tecnica": "La consola ejecuta el programa que consulta SQL Server y compara sus resultados con Excel, las salidas analíticas y las asignaciones.",
+    "interpretacion": "Los importes y KPIs, los filtros y las relaciones cumplen los controles de aceptación implementados."
+  },
+  "09_pruebas_finales/002_historial_scd2.png": {
+    "titulo": "Prueba transaccional de historia de cliente",
+    "tecnica": "sqlcmd ejecuta un cambio temporal de segmento, valida las versiones y revierte la transacción.",
+    "interpretacion": "La nueva versión conserva la clave de las dos órdenes históricas del cliente probado."
+  },
+  "08_kmeans/001_ejecucion_notebook.png": {
+    "titulo": "Ejecución del cuaderno de segmentación",
+    "tecnica": "JupyterLab muestra la extracción desde la vista SQL, las filas analíticas y la configuración reproducible.",
+    "interpretacion": "El entrenamiento parte de 120 clientes del DW y mantiene una fila por ClienteID."
+  },
+  "08_kmeans/002_preparacion_datos.png": {
+    "titulo": "Perfil y preparación de las variables del modelo",
+    "tecnica": "El cuaderno muestra el diagnóstico de las cinco variables y el control de nulos y valores atípicos.",
+    "interpretacion": "No hubo imputaciones. Los valores atípicos válidos permanecieron en el conjunto."
+  },
+  "08_kmeans/003_metodo_del_codo.png": {
+    "titulo": "Inercia y método del codo",
+    "tecnica": "JupyterLab presenta la inercia de cada k y el punto de referencia de la curva.",
+    "interpretacion": "La disminución de inercia se estabiliza cerca de k = 4."
+  },
+  "08_kmeans/004_coeficiente_silhouette.png": {
+    "titulo": "Coeficiente Silhouette por número de grupos",
+    "tecnica": "El cuaderno evalúa Silhouette sobre las cinco variables escaladas y los tamaños de los grupos.",
+    "interpretacion": "k = 5 logra el mayor coeficiente elegible, 0,2197, con separación débil."
+  },
+  "08_kmeans/005_distribucion_pca.png": {
+    "titulo": "Proyección PCA de las asignaciones",
+    "tecnica": "El resultado del cuaderno representa cada cliente en dos componentes principales con su grupo asignado.",
+    "interpretacion": "Los dos ejes explican 63,22 % de la varianza y muestran solapamiento."
+  },
+  "08_kmeans/006_distribucion_clusters.png": {
+    "titulo": "Distribución de clientes entre los cinco grupos",
+    "tecnica": "La visualización del notebook cuenta las asignaciones por grupo y conserva etiquetas de perfil.",
+    "interpretacion": "Los grupos concentran 18, 7, 31, 43 y 21 clientes."
+  },
+  "08_kmeans/007_resultados_entrenamiento.png": {
+    "titulo": "Entrenamiento y comprobación de reproducibilidad",
+    "tecnica": "El cuaderno ejecutado informa la configuración, inercia, perfiles y comparación con una segunda ejecución.",
+    "interpretacion": "La semilla 42 reproduce las asignaciones. El grupo de alto valor destaca por monto medio."
+  }
+}
